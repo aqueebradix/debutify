@@ -40,7 +40,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .bt:hover{background:#E9EAEF}
 .bt.on{background:#fff;color:#14151a;font-weight:500}
 .bt .dot{width:14px;height:14px;border-radius:4px;flex:none}
-.bt .bdg{background:#E5484D;color:#fff;font-size:10px;font-weight:700;border-radius:9px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;padding:0 4px;margin-left:auto}
 #addr{display:flex;align-items:center;gap:10px;padding:7px 12px;border-bottom:1px solid #E7E8EC;flex:none;background:#fff}
 #addr .nav{display:flex;gap:6px;color:#9A9EA7}
 #addr .nav svg{width:16px;height:16px}
@@ -352,37 +351,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#17181c;color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;font-family:Inter,sans-serif}
 .toast svg{width:15px;height:15px;color:#6EE7B7;stroke-width:3}
 
-/* ---------- Mail ---------- */
-#mail-app{position:absolute;inset:0;font-family:Inter,system-ui,sans-serif;background:#fff;color:#1f2128}
-.m-l{width:340px;border-right:1px solid #E5E6EA;display:flex;flex-direction:column;flex:none;background:#FAFAFB}
-.m-l h4{margin:0;padding:16px 18px 10px;font-size:16px;font-weight:700}
-.m-l .sub{padding:0 18px 10px;font-size:12px;color:#7A7E87}
-.m-i{padding:12px 18px;border-top:1px solid #E9EAEE;cursor:pointer;background:#fff}
-.m-i:hover{background:#F6F7F9}
-.m-i.on{background:#EEF2FF;box-shadow:inset 3px 0 0 #4F6AF5}
-.m-i .fr{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
-.m-i .fr i{width:8px;height:8px;border-radius:50%;background:#4F6AF5;flex:none}
-.m-i .fr small{margin-left:auto;font-size:11px;color:#8A8E97;font-weight:400}
-.m-i .sb{font-size:13px;margin-top:3px;color:#2c2f37;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-i.rd .fr,.m-i.rd .sb{font-weight:400}
-.m-r{flex:1;overflow:auto;padding:28px 34px}
-.m-empty{display:flex;align-items:center;justify-content:center;height:100%;color:#8A8E97;font-size:14px}
-.mail{max-width:560px;margin:0 auto;border:1px solid #E5E6EA;border-radius:12px;overflow:hidden;background:#fff}
-.mail .mh{padding:14px 20px;border-bottom:1px solid #EEF0F3;font-size:12.5px;color:#5B5F68;line-height:1.5}
-.mail .mh b{color:#1f2128}
-.mail .mb{padding:26px 28px 30px;font-size:14.5px;line-height:1.6}
-.mail .mb img.lg{height:22px;width:auto;display:block;margin-bottom:22px}
-.mail .mb h3{margin:0 0 12px;font-size:20px;letter-spacing:-.01em}
-.mail .mb p{margin:0 0 14px}
-.mail .mb .ctab{display:inline-block;background:#17181c;color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:600;font-size:14px;margin:6px 0 16px}
-.mail .mb .ctab.p{background:#7559FF}
-.mail .mb .ft{font-size:12px;color:#8A8E97;border-top:1px solid #EEF0F3;padding-top:14px;margin-top:10px}
-.mail .vok{display:flex;gap:10px;align-items:center;background:#E8F8F1;color:#066A49;border-radius:10px;padding:11px 14px;font-weight:600;margin:6px 0 14px}
-.mail .vok svg{width:18px;height:18px}
-.mail .dl{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:14px}
-.mail .dl td{padding:8px 0;border-bottom:1px solid #EEF0F3}
-.mail .dl td:last-child{text-align:right;font-weight:500}
-
 /* ---------- Namify panel (Customer Panel design: Reddit Sans, #D6DCE6 borders, #222 actions, green accent) ---------- */
 #namify-panel{position:absolute;inset:0;flex-direction:column;background:#fff;font-family:'Reddit Sans',Inter,system-ui,sans-serif;color:#222;overflow:hidden}
 #namify-panel button{font-family:inherit;cursor:pointer}
@@ -572,7 +540,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 @keyframes cue{0%{box-shadow:0 0 0 0 rgba(117,89,255,.65)}70%{box-shadow:0 0 0 13px rgba(117,89,255,0)}100%{box-shadow:0 0 0 0 rgba(117,89,255,0)}}
 @keyframes cueIn{0%{box-shadow:inset 0 0 0 2px rgba(117,89,255,.9)}60%{box-shadow:inset 0 0 0 2px rgba(117,89,255,.15)}100%{box-shadow:inset 0 0 0 2px rgba(117,89,255,.9)}}
 .pulse{animation:cue 1.7s ease-out infinite}
-.m-i.pulse{animation:cueIn 1.7s ease-in-out infinite}
 .chk input.pulse{border-radius:4px}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none;outline:3px solid rgba(117,89,255,.4);outline-offset:2px}}
 
@@ -713,7 +680,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
  <div id="tabs"></div><div id="addr"></div>
  <div id="viewport">
   <div class="pane" id="partner-app"></div>
-  <div class="pane" id="mail-app"></div>
   <div class="pane" id="namify-panel"></div>
   <div class="pane" id="shopify-app"></div>
   <div id="toast"></div>
@@ -804,7 +770,7 @@ function freshState(){return{
  registered:null,published:false,connected:false,shop:freshShop(),
  reg:freshReg(),panel:freshPanel(),renewals:0,
  tg:{taken:false,regFail:false,payFail:false},
- read:{},mailOpen:null,toast:null,
+ toast:null,
  flags:{}
 }}
 let S=freshState();
@@ -822,12 +788,8 @@ function offerLine(){return 'Free '+FREE.term+', renews at '+FREE.renew+'/yr'}
 /* .store only, available names only: the exact name when free, plus up to three available variations */
 function results(){const b=S.sq||cleanQ(S.q)||'lotusloop';const hero=b+'.'+HERO;const heroOk=isAvail(hero);const more=['get'+b,b+'hq','shop'+b,'the'+b,b+'co'].map(x=>x+'.'+HERO).filter(isAvail).slice(0,3);return{b,hero,heroOk,more}}
 const firstName=()=>String(S.name||'').trim().split(/\s+/)[0]||'there';
-function emails(){const l=[];
- if(S.paid)l.push({id:'receipt',from:'Debutify',subject:'Your Debutify receipt — '+PLANS[S.plan].name+' plan',time:'Just now'});
- if(S.registered&&S.renewals>0)l.push({id:'renewal',from:'Debutify',subject:'Your domain renewal receipt — '+S.registered.domain,time:'Just now'});return l}
 function curContact(){const c=S.panel.contact;if(c)return c;const v=S.reg;return{name:S.name,email:S.email,phone:v.phone,address:v.street+', '+v.city+', '+v.region+' '+v.zip+', '+v.country}}
 function pmsg(t){const p=S.panel;p.msg=t;const n=++p.sid;later(2500,()=>{if(S.panel===p&&p.sid===n){p.msg=null;render()}})}
-const unread=()=>emails().filter(e=>!S.read[e.id]).length;
 
 function curStep(){
  if(S.modal==='renew'||S.modal==='renewing'||S.modal==='renewed')return 12;
@@ -863,7 +825,6 @@ function cue(){
   if(g==='success')return 'done';
   if(g==='list'){if(!S.published)return 'publishStore';if(!S.connected)return 'connectShopify'}
   return null}
- if(S.tab==='mail')return null;
  if(S.tab==='namify'){
   if(!S.registered)return null;
   if(S.panel.view==='list'&&!S.panel.collapsed&&!S.panel.dialog)return 'manageDom';
@@ -932,7 +893,7 @@ function openNamify(){
 function replay(){
  if(!S.registered){toast('Nothing to replay yet');return}
  S.registered=null;S.connected=false;S.shop=freshShop();S.renewals=0;S.panel=freshPanel();S.consent=false;S.afterReg=null;S.sup=null;S.review=false;S.flags.registered=false;
- S.flags.panelOpened=false;S.tab='partner';S.page='domain';S.modal=null;S.dom={stage:'details',notice:null};S.mailOpen=null;toast('Registration replayed from the details step')
+ S.flags.panelOpened=false;S.tab='partner';S.page='domain';S.modal=null;S.dom={stage:'details',notice:null};toast('Registration replayed from the details step')
 }
 function backToDebutify(from,msg){
  if(S.tab!==from)return;
@@ -944,7 +905,7 @@ function doPublish(){
 
 /* ---------- actions ---------- */
 const A={
- tab(el){S.tab=el.dataset.id;if(S.tab==='shopify')S.flags.shopOpened=true;S.sup=null;S.review=false;if(S.tab==='namify')S.flags.panelOpened=true;if(S.tab==='mail'&&!S.mailOpen&&emails().length){S.mailOpen=emails()[0].id;S.read[S.mailOpen]=true}},
+ tab(el){S.tab=el.dataset.id;if(S.tab==='shopify')S.flags.shopOpened=true;S.sup=null;S.review=false;if(S.tab==='namify')S.flags.panelOpened=true},
  nav(el){const p=el.dataset.page;if(p==='home'){S.page='home';S.modal=null}else if(p==='domain'){S.page='domain';S.modal=null;S.flags.domainVisited=true;S.dom.notice=null;S.review=false;if(S.registered&&S.dom.stage!=='success')S.dom.stage='list'}},
  startBuild(){if(!valid('prompt'))return;S.modal='generating';render();later(1500,()=>{S.themeGenerated=true;S.modal='theme';render()})},
  chip(el){S.prompt=el.dataset.t},
@@ -984,9 +945,6 @@ const A={
  renewDone(){S.modal=null},
  connectShopify(){S.modal=null;S.tab='shopify';S.sup=null;S.flags.shopOpened=true},
  publishStore(){doPublish()},
- /* mail */
- openEmail(el){S.mailOpen=el.dataset.id;S.read[S.mailOpen]=true},
- claimMail(){S.tab='partner';S.page='domain';S.modal=null;S.flags.domainVisited=true;S.dom.stage=S.registered?'list':'home'},
  /* namify panel */
   manageDom(){S.panel.view='details';S.panel.tab='overview'},
  nback(){S.panel.view='list';S.panel.dialog=null;S.panel.confirm=null},
@@ -1090,10 +1048,10 @@ function presenterHTML(){
  h+='<div class="pz-i" data-action="reset" role="button">'+ic('reload')+'Reset</div>';
  return h}
 function tabsHTML(){
- const T=[['partner','Debutify Theme','#7559FF'],['mail','Mail','#4F6AF5'],['namify','Namify','#222'],['shopify','Shopify admin','#95BF47']];
- return T.map(([id,l,c])=>'<div class="bt'+(S.tab===id?' on':'')+'" data-action="tab" data-id="'+id+'" role="button"><span class="dot" style="background:'+c+'"></span>'+l+((id==='mail'&&unread())?'<span class="bdg">'+unread()+'</span>':'')+'</div>').join('')}
+ const T=[['partner','Debutify Theme','#7559FF'],['namify','Namify','#222'],['shopify','Shopify admin','#95BF47']];
+ return T.map(([id,l,c])=>'<div class="bt'+(S.tab===id?' on':'')+'" data-action="tab" data-id="'+id+'" role="button"><span class="dot" style="background:'+c+'"></span>'+l+'</div>').join('')}
 function addrHTML(){
- const u=S.tab==='partner'?('theme.debutify.com'+(S.page==='plans'?'/settings/plans':S.page==='domain'?'/domain':'/')):S.tab==='mail'?'mail.example.com/inbox':S.tab==='shopify'?'admin.shopify.com/store/bs3dfv-49/settings/domains'+'':'namify.com/panel';
+ const u=S.tab==='partner'?('theme.debutify.com'+(S.page==='plans'?'/settings/plans':S.page==='domain'?'/domain':'/')):S.tab==='shopify'?'admin.shopify.com/store/bs3dfv-49/settings/domains'+'':'namify.com/panel';
  return '<div class="nav">'+ic('back')+ic('fwd')+ic('reload')+'</div><div class="url">'+ic('lock')+esc(u)+'</div>'}
 
 /* ---------- Debutify shell ---------- */
@@ -1232,18 +1190,6 @@ function domList(){
  return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="dcard2"><div class="dtop"><div class="ico">'+ic('globe')+'</div><div><div class="nm">'+esc(r.domain)+badge()+'</div><div class="mt">Registered '+r.date+' · Registrant '+esc(S.email)+'</div></div><div class="acts"><button class="btn btn-o" data-action="manage">Manage domain</button><button class="btn btn-o" data-action="renew">Renew domain</button></div></div>'+
   '<div class="dmeta"><div><span>Expires</span><b>'+r.exp+'</b></div><div><span>First year</span><b>Free</b></div><div><span>Renews at</span><b>'+FREE.renew+'/yr</b></div></div></div><div class="todo">'+todo+'</div>'+pub+conn+'</div>'}
 
-/* ---------- Mail ---------- */
-function mailHTML(){
- const L=emails(),open=S.mailOpen&&L.find(e=>e.id===S.mailOpen)?S.mailOpen:null;
- const list='<div class="m-l"><h4>Inbox</h4><div class="sub">'+esc(S.email)+'</div>'+(L.length?L.map(e=>'<div class="m-i'+(open===e.id?' on':'')+(S.read[e.id]?' rd':'')+pc('openEmail:'+e.id)+'" data-action="openEmail" data-id="'+e.id+'" role="button"><div class="fr">'+(S.read[e.id]?'':'<i></i>')+e.from+'<small>'+e.time+'</small></div><div class="sb">'+esc(e.subject)+'</div></div>').join(''):'<div class="m-i" style="color:#8A8E97;cursor:default">No messages yet</div>')+'</div>';
- let body='<div class="m-empty">'+(L.length?'Select a message':'Your inbox is empty')+'</div>';
- if(open){const e=L.find(x=>x.id===open),r=S.registered;
-  const hd='<div class="mh"><b>'+e.from+'</b><br>To: '+esc(S.email)+'<br>Subject: '+esc(e.subject)+'</div>';
-  const nl='<img class="lg" src="'+NAMIFY_LOGO+'" alt="Namify">';
-  if(open==='renewal')body='<div class="mail">'+hd+'<div class="mb"><img class="lg" src="'+DEBUTIFY_LOGO+'" alt="Debutify" style="height:28px"><h3>Domain renewed</h3><p>'+esc(r.domain)+' has been renewed for 1 year.</p><table class="dl"><tr><td>Domain</td><td>'+esc(r.domain)+'</td></tr><tr><td>New expiry</td><td>'+r.exp+'</td></tr><tr><td><b>Paid today</b></td><td><b>'+FREE.renew+'</b></td></tr></table><div class="ft">Debutify</div></div></div>';
-  if(open==='receipt'){const p=PLANS[S.plan],tot=S.cycle==='annual'?p.a*12:p.m;body='<div class="mail">'+hd+'<div class="mb"><img class="lg" src="'+DEBUTIFY_LOGO+'" alt="Debutify" style="height:28px"><h3>Thanks for upgrading</h3><p>You\'re now on the '+p.name+' plan. Publishing is unlocked.</p><table class="dl"><tr><td>Plan</td><td>'+p.name+'</td></tr><tr><td>Billing</td><td>'+(S.cycle==='annual'?'Annual':'Monthly')+'</td></tr><tr><td>Free custom domain</td><td>Included · 1st year</td></tr><tr><td><b>Paid today</b></td><td><b>'+money(tot)+'</b></td></tr></table><button class="ctab p" data-action="claimMail">Claim your free domain</button><div class="ft">Debutify</div></div></div>'}}
- return list+'<div class="m-r" id="mailpane">'+body+'</div>'}
-
 /* ---------- Namify panel (built from the Customer Panel design) ---------- */
 const NI={
  search:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9.5 8.5H8.87L8.63 8.27C9.49 7.27 10 5.98 10 4.5C10 1.74 7.76 -0.5 5 -0.5C2.24 -0.5 0 1.74 0 4.5C0 7.26 2.24 9.5 5 9.5C6.48 9.5 7.77 8.99 8.77 8.13L9 8.37V9L12.5 12.49L13.49 11.5L9.5 8.5ZM5 8.5C2.79 8.5 1 6.71 1 4.5C1 2.29 2.79 0.5 5 0.5C7.21 0.5 9 2.29 9 4.5C9 6.71 7.21 8.5 5 8.5Z" fill="#5C5D66"/></svg>',
@@ -1367,17 +1313,16 @@ function shopHTML(){
 /* ---------- render ---------- */
 function render(){
  CUE=cue();
- const keep={};['dc','mailpane','npane','presenter'].forEach(id=>{const e=document.getElementById(id);if(e)keep[id]=[e.scrollTop,e.dataset.k||'']});
+ const keep={};['dc','npane','presenter'].forEach(id=>{const e=document.getElementById(id);if(e)keep[id]=[e.scrollTop,e.dataset.k||'']});
  $('#presenter').innerHTML=presenterHTML();
  $('#tabs').innerHTML=tabsHTML();
  $('#addr').innerHTML=addrHTML();
  $('#partner-app').innerHTML=partnerHTML();
- $('#mail-app').innerHTML=mailHTML();
  $('#namify-panel').innerHTML=namifyHTML();
  $('#shopify-app').innerHTML=shopHTML();
- ['partner-app','mail-app','namify-panel','shopify-app'].forEach((id,i)=>{$('#'+id).classList.toggle('on',S.tab===['partner','mail','namify','shopify'][i])});
+ ['partner-app','namify-panel','shopify-app'].forEach((id,i)=>{$('#'+id).classList.toggle('on',S.tab===['partner','namify','shopify'][i])});
  $('#toast').innerHTML=S.toast?'<div class="toast">'+ic('check')+esc(S.toast)+'</div>':'';
- const keys={dc:S.page+'|'+S.dom.stage+'|'+(S.review?1:0),mailpane:String(S.mailOpen),npane:S.panel.view+'|'+S.panel.tab+'|'+S.panel.dnsTab+'|'+(S.panel.signedIn?1:0)};
+ const keys={dc:S.page+'|'+S.dom.stage+'|'+(S.review?1:0),npane:S.panel.view+'|'+S.panel.tab+'|'+S.panel.dnsTab+'|'+(S.panel.signedIn?1:0)};
  Object.keys(keys).forEach(id=>{const e=document.getElementById(id);if(!e)return;e.dataset.k=keys[id];if(keep[id]&&keep[id][1]===keys[id])e.scrollTop=keep[id][0]});
  const pz=document.getElementById('presenter');if(keep.presenter)pz.scrollTop=keep.presenter[0];
  refreshControls();
