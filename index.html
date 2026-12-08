@@ -3,7 +3,7 @@
 <title>Debutify × Namify — Free domain at Publish (prototype)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Fraunces:ital,wght@1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Reddit+Sans:wght@400;500;600&family=Fraunces:ital,wght@1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--p:#7559FF;--p6:#6246F0;--p50:#F6F3FF;--p100:#EBE6FF;--p200:#D9D0FF;--ink:#0B0B0F;--ink2:#595D62;--ink3:#8B8F96;--line:#E7E7EC;--ok:#0E9F6E;--okbg:#E8F8F1;--warn:#B45309;--warnbg:#FEF3E0;--err:#D92D20;--errbg:#FEECEA;--info:#2F5BEA;--infobg:#EAF0FF}
 *{box-sizing:border-box}
@@ -383,115 +383,183 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mail .dl td{padding:8px 0;border-bottom:1px solid #EEF0F3}
 .mail .dl td:last-child{text-align:right;font-weight:500}
 
-/* ---------- Namify panel ---------- */
-#namify-panel{position:absolute;inset:0;flex-direction:column;background:#fff;font-family:Inter,system-ui,sans-serif;color:#222}
-.n-hd{display:flex;align-items:center;gap:16px;padding:0 28px;height:62px;flex:none;border-bottom:3px solid var(--p);background:#fff}
-.n-hd img{display:block;width:auto}
-.n-hd .dv{width:1px;height:26px;background:#D7D9DE}
-.n-hd .rt{margin-left:auto;display:flex;gap:26px;font-size:13.5px;color:#33363c}
-.n-body{flex:1;overflow:auto;position:relative}
-.n-col{width:590px;max-width:100%;margin:0 auto;padding:34px 0 40px}
-.n-ft{padding:18px 28px;font-size:11.5px;color:#7A7E87;display:flex;gap:18px;align-items:center;border-top:1px solid #EEF0F3;background:#FAFAFB;flex:none}
-.n-ft .lk{margin-left:auto;display:flex;gap:16px}
-.n-chat{position:absolute;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20}
-.n-chat svg{width:22px;height:22px}
-.n-col h1{font-size:26px;letter-spacing:-.02em;margin:0 0 4px;font-weight:700;color:#222}
-.n-col .mu{color:#6C7078;font-size:14px;margin:0 0 24px}
-.n-card{border:1px solid #E3E5E9;border-radius:12px;background:#fff;margin-bottom:16px;overflow:hidden}
-.n-card .ch{padding:16px 20px 4px;display:flex;align-items:center}
-.n-card .ch h3{margin:0;font-size:16px;font-weight:700;color:#222}
-.n-card .ch .pl{margin-left:auto;color:#8A8E97;border:1px solid #E3E5E9;border-radius:6px;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
-.n-card .ch .pl svg{width:14px;height:14px}
-.n-card .cb{padding:8px 20px 18px;font-size:14px}
-.n-card .pp{color:#6C7078;font-size:13.5px;line-height:1.5;margin:0 0 12px}
-.n-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid #F0F1F4;font-size:14px}
-.n-row:first-of-type{border-top:0}
-.n-row span{color:#6C7078}
-.n-row b{font-weight:500;text-align:right}
-.n-row b.dim{color:#9A9EA7;font-weight:400}
-.n-list{border:1px solid #E3E5E9;border-radius:12px;overflow:hidden}
-.n-list .sr{padding:12px 14px;border-bottom:1px solid #E3E5E9}
-.n-list .sr input{width:100%;border:1px solid #DADCE1;border-radius:8px;height:38px;padding:0 12px;font-size:14px;outline:0}
-.n-list .sr input:focus{border-color:#222}
-.n-dom{display:flex;align-items:center;gap:14px;padding:16px 18px}
-.n-dom+.n-dom{border-top:1px solid #EEF0F3}
-.n-dom b{font-size:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.n-dom small{display:block;color:#6C7078;font-size:13px;margin-top:3px}
-.n-dom .nb{margin-left:auto}
-.nb{border:1px solid #BFC2C9;background:#fff;color:#222;border-radius:8px;height:34px;padding:0 16px;font-size:13.5px;font-weight:600}
-.nb:hover{background:#F6F7F9}
-.nb.dk{background:#222;color:#fff;border-color:#222}
-.nb.dk:hover{background:#000}
-.nb:disabled{opacity:.45;cursor:not-allowed}
-.n-back{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:#222;font-size:22px;font-weight:700;padding:0;margin-bottom:14px;letter-spacing:-.02em}
-.n-back svg{width:22px;height:22px}
-.n-tabs{display:flex;gap:26px;border-bottom:1px solid #E3E5E9;margin-bottom:20px}
-.n-tabs div{padding:10px 0;font-size:14px;color:#6C7078;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-.n-tabs div.on{color:#222;font-weight:600;border-bottom-color:#222}
-.n-sub{display:flex;gap:6px;margin-bottom:16px}
-.n-sub div{padding:7px 14px;border-radius:8px;font-size:13.5px;color:#6C7078;cursor:pointer}
-.n-sub div.on{background:#F1F2F5;color:#222;font-weight:600}
-.n-sub div.dis{opacity:.5;cursor:not-allowed}
-.n-notice{display:flex;gap:12px;align-items:center;border-radius:10px;padding:13px 16px;margin-bottom:16px;font-size:14px;border:1px solid}
-.n-notice.a{background:#FEF6E7;border-color:#F3D9A4;color:#7A3F06}
-.n-notice.p{background:#EEF3FF;border-color:#C9D7FA;color:#1E3FA8}
-.n-notice.v{background:#E8F8F1;border-color:#BFE8D5;color:#066A49}
-.n-notice svg{width:19px;height:19px;flex:none}
-.n-notice b{font-weight:700}
-.n-notice .nb{margin-left:auto;white-space:nowrap;flex:none}
-.sw{width:42px;height:24px;border-radius:12px;background:#D3D5DB;position:relative;border:0;padding:0;transition:background .15s;flex:none}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.sw.on{background:#222}
-.sw.on::after{left:21px}
-.code{display:flex;align-items:center;gap:10px;background:#F3F4F6;border:1px solid #E3E5E9;border-radius:8px;padding:8px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;margin-top:4px}
-.code .ct{flex:1;letter-spacing:.04em}
-.code button{border:0;background:none;color:#5B5F68;display:flex;padding:3px;border-radius:5px}
-.code button:hover{background:#E3E5E9}
-.code svg{width:16px;height:16px}
-.dellnk{color:#D92D20;font-size:14px;font-weight:600;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
-.ntbl{width:100%;border-collapse:collapse;font-size:13.5px;border:1px solid #E3E5E9;border-radius:10px;overflow:hidden}
-.ntbl th{text-align:left;font-weight:600;font-size:12.5px;color:#4A4E57;background:#F8F9FA;padding:10px 14px;border-bottom:1px solid #E3E5E9}
-.ntbl td{padding:11px 14px;border-top:1px solid #EEF0F3;word-break:break-all}
-.ntbl .ic{display:flex;gap:8px;justify-content:flex-end;color:#6C7078}
-.ntbl .ic svg{width:15px;height:15px}
-.dfl{font-size:10.5px;font-weight:700;background:#EEF0F3;color:#4A4E57;border-radius:5px;padding:2px 7px;margin-left:8px;letter-spacing:.04em}
-.grp{border:1px solid #E3E5E9;border-radius:10px;margin-bottom:10px;overflow:hidden}
-.grp .gh{display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:600;font-size:14px;cursor:pointer;background:#fff}
-.grp .gh svg{width:16px;height:16px;margin-left:auto;transition:transform .15s}
-.grp.op .gh svg{transform:rotate(180deg)}
-.grp .gh small{color:#8A8E97;font-weight:400}
-.grp .gb{display:none;padding:0 14px 12px}
-.grp.op .gb{display:block}
-.grp .none{font-size:13px;color:#8A8E97;padding:4px 0 2px}
-.nm-ov{position:absolute;inset:0;background:rgba(20,22,28,.5);display:flex;align-items:center;justify-content:center;z-index:30;padding:20px}
-.nm-md{background:#fff;border-radius:14px;width:100%;max-width:470px;padding:24px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:100%;overflow:auto}
-.nm-md h3{margin:0 0 6px;font-size:18px;font-weight:700}
-.nm-md .x{position:absolute;top:14px;right:14px;border:0;background:none;color:#6C7078;padding:4px;display:flex;border-radius:6px}
-.nm-md .x:hover{background:#F1F2F5}
-.nm-md .x svg{width:16px;height:16px}
-.nm-md .pp{color:#6C7078;font-size:13.5px;line-height:1.5;margin:0 0 16px}
-.nm-md .f label{color:#222}
-.nm-md .f input,.nm-md .f select{border-radius:8px;border-color:#D4D6DC}
-.nm-md .f input:focus,.nm-md .f select:focus{border-color:#222;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
-.nm-md .ft2{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
-.radio{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:10px}
-.radio input{accent-color:#222;width:16px;height:16px}
-.nnote{display:flex;gap:10px;background:#EEF3FF;color:#1E3FA8;border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:14px;line-height:1.4}
-.nnote svg{width:16px;height:16px;flex:none;margin-top:1px}
-.steps{font-size:12px;color:#6C7078;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
-.n-btn{background:#222;color:#fff;border:0;border-radius:8px;height:42px;padding:0 20px;font-size:14.5px;font-weight:600}
-.n-btn:hover{background:#000}
-.n-btn:disabled{opacity:.45;cursor:not-allowed}
-.n-btn.o{background:#fff;color:#222;border:1px solid #BFC2C9}
-.signin{max-width:430px;margin:20px auto 0;text-align:center}
-.signin .ok{width:56px;height:56px;border-radius:50%;background:#E8F8F1;color:#0E9F6E;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
-.signin .ok svg{width:28px;height:28px;stroke-width:2.4}
-.signin h1{font-size:26px;margin:0 0 6px}
-.signin .dn{font-weight:700;font-size:17px;margin-bottom:22px;color:#222;word-break:break-all}
-.signin .f{text-align:left}
-.signin .rules{font-size:12.5px;color:#6C7078;text-align:left;margin:-4px 0 16px}
-.signin .n-btn{width:100%}
-.nempty{text-align:center;color:#6C7078;padding:60px 0;font-size:14.5px}
+/* ---------- Namify panel (Customer Panel design: Reddit Sans, #D6DCE6 borders, #222 actions, green accent) ---------- */
+#namify-panel{position:absolute;inset:0;flex-direction:column;background:#fff;font-family:'Reddit Sans',Inter,system-ui,sans-serif;color:#222;overflow:hidden}
+#namify-panel button{font-family:inherit;cursor:pointer}
+#namify-panel input,#namify-panel select,#namify-panel textarea{font-family:inherit}
+.np-hd{flex:none;border-bottom:1px solid #D6DCE6;box-shadow:0 1px 2px rgba(0,0,0,.05);background:#fff;position:relative;z-index:5}
+.np-hr{display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
+.np-lg{display:flex;align-items:center;gap:12px}
+.np-lg img{display:block;width:auto}
+.np-lg .dv{width:1px;height:18px;background:#D6DCE6}
+.np-rt{display:flex;align-items:center;gap:24px}
+.np-lk{display:flex;align-items:center;gap:8px;border:0;background:none;font-size:12.6px;font-weight:500;color:#222;padding:0}
+.np-lk.lg{font-size:14px}
+.np-acct{position:relative}
+.np-menu{position:absolute;right:0;top:30px;z-index:40;width:192px;border-radius:8px;border:1px solid #D6DCE6;background:#fff;padding:8px;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}
+.np-menu p{margin:0;padding:8px 12px;font-size:12px;color:#777}
+.np-menu button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:4px;padding:8px 12px;font-size:14px;color:#222}
+.np-menu button:hover{background:#f5f5f5}
+.np-menu button.out{color:#d33}
+.np-menu button.out:hover{background:#fff4f4}
+.np-bar{height:2px;background:#00D859}
+.np-scroll{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.np-main{flex:1;max-width:800px;width:100%;margin:0 auto;padding:48px 24px}
+.np-ft{flex:none;border-top:1px solid #D6DCE6;padding:24px;font-size:12px;color:#5c5d66;text-align:center}
+.np-ft span{text-decoration:underline}
+.np-empty{text-align:center;color:#6C7078;padding:60px 0;font-size:14.5px}
+.np-empty b{display:block;font-size:17px;color:#222;margin-bottom:6px}
+.np-greet{margin-bottom:48px}
+.np-greet h1,.np-greet p{font-size:32px;font-weight:600;line-height:1.25;margin:0}
+.np-greet h1{color:#222;margin-bottom:4px}
+.np-greet p{color:#c6c7cf}
+.np-h2{font-size:28px;font-weight:600;color:#222;margin:0 0 24px}
+.np-box{border:1px solid #D6DCE6;border-radius:8px;background:#fff;overflow:hidden}
+.np-search{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid #D6DCE6}
+.np-search input{flex:1;border:0;outline:0;font-size:14px;color:#222;background:transparent;min-width:0}
+.np-search button{border:0;background:none;padding:4px;display:flex}
+.np-dom{display:flex;align-items:center;justify-content:space-between;padding:24px}
+.np-dom.none{color:#6C7078;font-size:14px}
+.np-dom h3{margin:0 0 4px;font-size:24px;font-weight:600;color:#222;word-break:break-all}
+.np-dom p{margin:0;font-size:14px;color:#404146}
+.np-out{border:1px solid #222;background:#fff;color:#222;border-radius:8px;padding:10px 24px;font-size:14px;font-weight:600;transition:background .12s}
+.np-out:hover{background:#f5f5f5}
+.np-bk{border:0;background:none;color:#222;padding:0;margin-bottom:24px;display:block}
+.np-bk:hover{color:#555}
+.np-dn{font-size:32px;font-weight:600;color:#222;margin:0 0 32px;word-break:break-all}
+.np-tabs{display:flex;gap:32px;border-bottom:1px solid #D6DCE6;margin-bottom:32px}
+.np-tabs button{border:0;background:none;padding:0 0 12px;font-size:14px;font-weight:500;color:#999;border-bottom:2px solid transparent;margin-bottom:-1px}
+.np-tabs button:hover{color:#222}
+.np-tabs button.on{color:#222;border-bottom-color:#222}
+.np-st{display:grid;gap:24px}
+.np-card{border:1px solid #D6DCE6;border-radius:8px;padding:24px}
+.np-card h3{margin:0 0 16px;font-size:14px;font-weight:600;color:#222}
+.np-card .np-ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.np-card .np-ch h3{margin:0}
+.np-ch button{border:0;background:none;padding:4px;display:flex}
+.np-sm{margin:0 0 16px;font-size:12px;color:#666;line-height:1.5}
+.np-kv p{margin:0 0 4px;font-size:14px;color:#404146}
+.np-ct{display:grid;gap:8px;font-size:14px;color:#404146}
+.np-ct p{margin:0;display:grid;grid-template-columns:130px 1fr;gap:8px}
+.np-ct span{color:#999}
+.np-sec{display:grid;gap:16px}
+.np-sr{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:14px;color:#404146}
+.np-sr code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:#222;background:#f5f5f5;padding:4px 12px;border-radius:4px}
+.np-ib{border:0;background:none;padding:4px;border-radius:4px;display:inline-flex;color:#5C5D66}
+.np-ib:hover{background:#f5f5f5}
+.np-sw{width:48px;height:24px;border-radius:12px;background:#ddd;border:0;padding:0;position:relative;transition:background .15s;flex:none}
+.np-sw i{position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.np-sw.on{background:#00D859}
+.np-sw.on i{transform:translateX(24px)}
+.np-del{border:0;background:none;padding:0;color:#ff4444;font-size:14px;text-decoration:underline}
+.np-del:hover{color:#c00}
+.np-ph{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:24px}
+.np-ph p{margin:0;font-size:14px;line-height:1.5;color:#404146;max-width:460px}
+.np-dk{display:inline-flex;align-items:center;gap:8px;background:#222;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:14px;font-weight:600;white-space:nowrap;flex:none;transition:background .12s}
+.np-dk:hover{background:#333}
+.np-gy{display:inline-flex;align-items:center;gap:8px;background:#777;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:14px;font-weight:600;white-space:nowrap;flex:none}
+.np-gy i{font-style:normal;width:16px;height:16px;border:1px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1}
+.np-tb{border:1px solid #D6DCE6;border-radius:8px;overflow:hidden}
+.np-th{background:#f9f9f9;padding:12px 24px;border-bottom:1px solid #D6DCE6}
+.np-th b{font-size:14px;font-weight:600}
+.np-tr{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;font-size:14px}
+.np-tr+.np-tr{border-top:1px solid #D6DCE6}
+.np-tr em{font-style:normal;font-size:12px;padding:4px 8px;background:#f5f5f5;color:#666;border-radius:4px}
+.np-gs{display:grid;gap:16px}
+.np-g{border:1px solid #D6DCE6;border-radius:8px;overflow:hidden}
+.np-gh{width:100%;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:#fff;border:0;font-size:14px;font-weight:600;color:#222}
+.np-gh:hover{background:#f9f9f9}
+.np-gh i{display:flex;transition:transform .15s}
+.np-gh i.up{transform:rotate(180deg)}
+.np-gb{border-top:1px solid #D6DCE6}
+.np-gr{display:grid;grid-template-columns:1.7fr 2fr .8fr 64px;gap:16px;padding:16px 24px;align-items:center;font-size:14px;color:#222}
+.np-gr.mx{grid-template-columns:1.5fr 1.7fr .6fr .8fr 64px}
+.np-gr+.np-gr{border-top:1px solid #D6DCE6}
+.np-gr.h{background:#f9f9f9;padding:12px 24px;font-size:12px;font-weight:500;color:#5c5d66;border-bottom:1px solid #D6DCE6}
+.np-gr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.np-gr .a,.np-fr .a{display:flex;gap:8px}
+.np-none{padding:24px;font-size:14px;color:#777}
+.np-fr{display:grid;grid-template-columns:2fr 2fr 96px;gap:16px;padding:16px 24px;align-items:center;font-size:14px;color:#222}
+.np-fr+.np-fr{border-top:1px solid #D6DCE6}
+.np-fr.h{background:#f9f9f9;padding:12px 24px;font-size:12px;font-weight:500;color:#5c5d66}
+.np-fr .a{justify-content:flex-end}
+.np-fr span{overflow-wrap:anywhere}
+.np-ds{display:grid;grid-template-columns:.7fr 1fr 1fr 2fr 32px;gap:16px;padding:16px 20px;align-items:center;font-size:14px}
+.np-ds+.np-ds{border-top:1px solid #D6DCE6}
+.np-ds.h{background:#f9f9f9;padding:12px 20px;font-size:12px;font-weight:500;color:#5c5d66}
+.np-ds .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.np-tb.sec{margin-top:32px}
+/* dialogs */
+.np-ov{position:absolute;inset:0;background:rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.np-md{background:#fff;border-radius:8px;width:100%;padding:32px;border:1px solid #D6DCE6;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);max-height:100%;overflow:auto}
+.np-mh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px}
+.np-mh h2{margin:0;font-size:20px;font-weight:600;color:#222}
+.np-mh h2.lg{font-size:28px}
+.np-md h2.sm{margin:0 0 16px;font-size:20px;font-weight:600;color:#222}
+.np-x{border:0;background:none;padding:4px;border-radius:4px;display:flex}
+.np-x:hover{background:#f5f5f5}
+.np-mp{margin:0 0 24px;font-size:14px;line-height:1.6;color:#404146}
+.np-f{margin-bottom:16px}
+.np-f label{display:block;font-size:12px;color:#5c5d66;margin-bottom:8px}
+.np-f input,.np-f select,.np-f textarea{width:100%;padding:12px 16px;border:1px solid #D6DCE6;border-radius:8px;font-size:14px;color:#222;background:#fff;outline:0;box-sizing:border-box;height:auto}
+.np-f input:focus,.np-f select:focus,.np-f textarea:focus{border-color:#222}
+.np-f input:disabled{opacity:.5;background:#F7F9FA}
+.np-f input::placeholder,.np-f textarea::placeholder{color:#999}
+.np-f textarea{resize:none;font-family:ui-monospace,Menlo,Consolas,monospace}
+.np-f input.err{border-color:#D6DCE6}
+.np-f input.bad,.np-f input.err.bad{border-color:#ff4444}
+.np-rd{display:grid;gap:16px;margin-bottom:24px}
+.np-rd label{display:flex;align-items:center;gap:12px;font-size:14px;color:#222;cursor:pointer}
+.np-rd input{accent-color:#222;width:16px;height:16px}
+.np-mf{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+.np-mf.r{justify-content:flex-end}
+.np-mf.g{gap:12px}
+.np-mf span{font-size:12px;color:#999}
+.np-md .np-dk{padding:8px 24px}
+.np-rd2{border:0;background:#ff4444;color:#fff;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:600}
+.np-rd2:hover{background:#c00}
+.np-md .np-out{padding:8px 20px}
+.np-info{position:relative;display:flex;gap:12px;align-items:flex-start;border:1px solid #BBD8EA;border-radius:8px;padding:16px 16px 16px 28px;margin-top:8px;overflow:hidden}
+.np-info i{position:absolute;left:0;top:0;bottom:0;width:4px;background:#39A2E5}
+.np-info svg{flex:none;margin-top:2px}
+.np-info p{margin:0;font-size:12px;color:#39A2E5}
+.np-msg{position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:80;background:#222;color:#fff;font-size:14px;padding:10px 16px;border-radius:8px;box-shadow:0 10px 15px -3px rgba(0,0,0,.2);white-space:nowrap}
+/* support chat */
+.np-bub{position:absolute;right:32px;bottom:32px;width:48px;height:48px;border-radius:24px;background:#222;border:0;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 32px rgba(9,14,21,.16),0 1px 6px rgba(9,14,21,.06);z-index:60}
+.np-bub .bd{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:9px;background:#df2020;color:#fff;font-size:10px;font-weight:700;font-family:'Segoe UI',sans-serif;display:flex;align-items:center;justify-content:center}
+.np-chat{position:absolute;right:32px;bottom:96px;width:256px;height:440px;max-height:calc(100% - 120px);z-index:60;background:#fff;border-radius:20px;box-shadow:0 5px 40px rgba(9,14,21,.16);overflow:hidden;display:flex;flex-direction:column;position:absolute}
+.np-chh{position:relative;background:#cecece;height:216px;padding:24px 16px 0;flex:none}
+.np-chh .x{position:absolute;right:16px;top:24px;border:0;background:none;padding:4px;display:flex}
+.np-chh .gt{position:absolute;left:16px;right:16px;bottom:64px;opacity:.6;font-weight:600;font-size:22px;line-height:28px;color:#14161a}
+.np-chh .gt p{margin:0}
+.np-chh .snd{position:absolute;left:16px;right:16px;bottom:-24px;height:44px;background:#fff;border:1px solid #ededed;border-radius:10px;box-shadow:0 4px 20px rgba(9,14,21,.08);display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:12px;font-weight:600;color:#14161a}
+.np-chw{flex:1;background:#fff}
+.np-cf{height:60px;border-top:1px solid #ededed;display:flex;flex:none;box-shadow:0 0 25px rgba(9,14,21,.06)}
+.np-cf button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:none;font-size:11px;font-weight:600;color:#222}
+.np-cf .m{color:#6c6f74;font-weight:400}
+.np-cf i{position:relative;display:flex}
+.np-cf em{position:absolute;top:-4px;right:-8px;width:14px;height:14px;border-radius:7px;background:#df2020;color:#fff;font-style:normal;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.np-ch2{position:relative;display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid #ededed;flex:none}
+.np-ch2 .sq{width:28px;height:28px;border-radius:6px;background:#f0f0f0;border:0;display:flex;align-items:center;justify-content:center}
+.np-ch2 .av{width:28px;height:28px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;flex:none}
+.np-ch2 .who{flex:1;min-width:0}
+.np-ch2 .who b{display:block;font-size:13px;font-weight:600;color:#14161a;line-height:1.2}
+.np-ch2 .who small{display:block;font-size:11px;color:#6c6f74;line-height:1.2}
+.np-ch2 .who u{color:#2563eb;text-decoration:none}
+.np-ch2 .dt{border:0;background:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;padding:0}
+.np-cm{position:absolute;right:32px;top:40px;z-index:5;width:112px;border-radius:6px;border:1px solid #ededed;background:#fff;padding:4px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.np-cm button{width:100%;text-align:left;border:0;background:none;border-radius:4px;padding:6px 8px;font-size:11px}
+.np-cm button:hover{background:#f5f5f5}
+.np-cb{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.np-cb .c{font-size:11px;color:#6c6f74;text-align:center;margin:0}
+.np-cb .gr{background:#f0f0f0;border-radius:12px;padding:10px 12px;align-self:flex-start;max-width:90%}
+.np-cb .gr p{margin:0 0 8px;font-size:12px;color:#14161a}
+.np-cb .gr p:last-child{margin:0}
+.np-cb small{font-size:10px;color:#6c6f74}
+.np-cb .me{background:#222;color:#fff;font-size:12px;border-radius:12px;padding:8px 12px;align-self:flex-end;max-width:90%}
+.np-cq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;flex:none}
+.np-cq button{padding:8px 12px;background:#fff;border:1px solid #ededed;border-radius:999px;font-size:11px;font-weight:500;color:#14161a;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.np-cq button:hover{background:#fafafa}
 
 /* ---------- Notes drawer ---------- */
 
@@ -607,6 +675,37 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .sh-card .tr.nw{animation:rowin .5s ease-out}
 @keyframes rowin{from{background:#e8f7ee}to{background:transparent}}
 
+/* ---------- domain dashboard: actions and expiry ---------- */
+.dcard .acts{margin-left:auto;display:flex;gap:10px}
+.dcard .acts .btn{margin-left:0}
+.expc{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:0;margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.expc>div{padding:13px 18px;display:grid;gap:3px;border-left:1px solid var(--line)}
+.expc>div:first-child{border-left:0;background:#FAF9FE}
+.expc span{font-size:12px;color:var(--ink2);font-weight:500}
+.expc b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.expc>div:first-child b{font-size:17px}
+
+/* ---------- one domain card (Debutify Domain tab) ---------- */
+.dcard2{border:1px solid var(--line);border-radius:18px;margin-top:6px;overflow:hidden}
+.dtop{display:flex;align-items:center;gap:18px;padding:20px 22px}
+.dtop .ico{width:52px;height:52px;border-radius:14px;background:var(--p100);color:var(--p);display:flex;align-items:center;justify-content:center;flex:none}
+.dtop .ico svg{width:26px;height:26px}
+.dtop .nm{font-size:20px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.dtop .mt{color:var(--ink2);font-size:13.5px;margin-top:4px}
+.dtop .acts{margin-left:auto;display:flex;gap:10px}
+.dmeta{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);background:#FAF9FE}
+.dmeta>div{padding:14px 22px;display:grid;gap:3px;border-left:1px solid var(--line)}
+.dmeta>div:first-child{border-left:0}
+.dmeta span{font-size:12px;color:var(--ink2);font-weight:500}
+.dmeta b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+/* plan success: included callout (not an input) */
+.incl{display:flex;align-items:center;gap:14px;text-align:left;background:linear-gradient(100deg,#F4F0FF,#F3FBEA);border:1px solid #E3DBFF;border-radius:14px;padding:14px 16px;margin-bottom:22px}
+.incl .g{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--p);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 2px 8px rgba(117,89,255,.15)}
+.incl .g svg{width:22px;height:22px}
+.incl small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--p)}
+.incl b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;margin-top:2px}
+.incl span{display:block;font-size:13.5px;color:var(--ink2);margin-top:1px}
+
 </style></head>
 <body>
 <div id="presenter"></div>
@@ -628,9 +727,9 @@ const DEBUTIFY_LOGO='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTMyIiBoZWlnaHQ9I
 const SHOPIFY_LOGO='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTEwIiBoZWlnaHQ9IjEyNSIgdmlld0JveD0iMCAwIDExMCAxMjUiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF8xMV8xMykiPgo8cGF0aCBkPSJNOTUuMzAzNCAyNC40MjY0Qzk1LjIxNDIgMjMuODAxNiA5NC42ODE4IDIzLjQ2NDUgOTQuMjI3NiAyMy40MjQ4QzkzLjc4MzkgMjMuMzg1MSA4NS4wNzI0IDIzLjI1NjIgODUuMDcyNCAyMy4yNTYyQzg1LjA3MjQgMjMuMjU2MiA3Ny43OTEzIDE2LjE0NTkgNzcuMDcxMiAxNS40MjJDNzYuMzUxIDE0LjY5ODEgNzQuOTQ5OSAxNC45MTYzIDc0LjM5NzcgMTUuMDc1Qzc0LjM5NzcgMTUuMDc1IDczLjAyNjIgMTUuNTAxNCA3MC43Mzc1IDE2LjIxNTRDNzAuMzUyNyAxNC45NjU4IDY5Ljc5MDEgMTMuNDI4OCA2OC45ODEzIDExLjg5MTdDNjYuMzg2NSA2LjkxMzUzIDYyLjU4ODIgNC4yODU2MSA1OC4wMDA0IDQuMjc1N0g1Ny45ODExQzU3LjY2NTEgNC4yNzU3IDU3LjM0OTYgNC4zMDU0NiA1Ny4wMjM3IDQuMzM1MkM1Ni44ODU1IDQuMTc2NTQgNTYuNzU3MyA0LjAwNzk1IDU2LjYwOTcgMy44NTkyQzU0LjYwNjggMS43MDcyOCA1Mi4wNDE3IDAuNjY2MDM0IDQ4Ljk3MzUgMC43NTUyODZDNDMuMDQ0IDAuOTIzODcxIDM3LjE0NDMgNS4yMjc3MyAzMi4zNTk0IDEyLjg3MzVDMjguOTg1MyAxOC4yNDgzIDI2LjQzIDI1LjAxMTUgMjUuNjk5OSAzMC4yMzc2QzE4Ljg5MjYgMzIuMzU5NyAxNC4xMjc0IDMzLjgzNzMgMTQuMDI4NyAzMy44NjdDMTAuNTk1NCAzNC45NDggMTAuNDg2OSAzNS4wNTcxIDEwLjAzMzEgMzguMzA5N0M5LjY4Nzc2IDQwLjc2OTEgMC43MDAwMTIgMTEwLjY0MiAwLjcwMDAxMiAxMTAuNjQyTDc2LjA0NDkgMTIzLjc0MkwxMDguNzAxIDExNS41OEMxMDguNzExIDExNS41OSA5NS4zODIxIDI1LjA1MTEgOTUuMzAzNCAyNC40MjY0Wk02Ni45NTg1IDE3LjM5NTVDNjUuMjIyNiAxNy45MzEgNjMuMjQ5NCAxOC41NDU4IDYxLjEwODMgMTkuMjIwMUM2MS4wNjg3IDE2LjIwNTQgNjAuNzAzNyAxMi4wMDA4IDU5LjMwMyA4LjM4MTE5QzYzLjgxMTUgOS4yMjQxNCA2Ni4wMjE1IDE0LjM0MTEgNjYuOTU4NSAxNy4zOTU1Wk01Ny4xNzE4IDIwLjQzOTlDNTMuMjI1NCAyMS42Njk2IDQ4LjkxNCAyMy4wMDgzIDQ0LjU5MyAyNC4zNTY5QzQ1LjgwNjUgMTkuNjc2MyA0OC4xMTUxIDE1LjAxNTUgNTAuOTQ2NyAxMS45NzFDNTIuMDAyMSAxMC44NDA2IDUzLjQ3MjEgOS41NzEyMSA1NS4yMTg0IDguODQ3MjZDNTYuODU2MyAxMi4yNzg1IDU3LjIxMTUgMTcuMTQ3NSA1Ny4xNzE4IDIwLjQzOTlaTTQ5LjEwMTggNC43MTIwNEM1MC40OTI1IDQuNjgyMjkgNTEuNjY2OCA0Ljk4OTY3IDUyLjY2MzMgNS42NTQxMkM1MS4wNjUgNi40ODcxNCA0OS41MTU4IDcuNjg3MDQgNDguMDU1OSA5LjI1Mzg5QzQ0LjI4NzEgMTMuMzA5OCA0MS40MDYzIDE5LjYxNjggNDAuMjUyIDI1LjY5NTdDMzYuNjYwOSAyNi44MTYzIDMzLjE0ODYgMjcuOTA3MSAyOS45MjI1IDI4LjkwODdDMzEuOTY0NyAxOS4zNDkxIDM5Ljk0NjIgNC45Nzk3OSA0OS4xMDE4IDQuNzEyMDRaIiBmaWxsPSIjNEFDOTNFIi8+CjxwYXRoIGQ9Ik05NS4zMDM0IDI0LjQyNjRDOTUuMjE0MiAyMy44MDE2IDk0LjY4MTggMjMuNDY0NSA5NC4yMjc2IDIzLjQyNDhDOTMuNzgzOSAyMy4zODUxIDg1LjA3MjQgMjMuMjU2MiA4NS4wNzI0IDIzLjI1NjJDODUuMDcyNCAyMy4yNTYyIDc3Ljc5MTMgMTYuMTQ1OSA3Ny4wNzEyIDE1LjQyMkM3Ni4zNTEgMTQuNjk4MSA3NC45NDk5IDE0LjkxNjMgNzQuMzk3NyAxNS4wNzVDNzQuMzk3NyAxNS4wNzUgNzMuMDI2MiAxNS41MDE0IDcwLjczNzUgMTYuMjE1NEM3MC4zNTI3IDE0Ljk2NTggNjkuNzkwMSAxMy40Mjg4IDY4Ljk4MTMgMTEuODkxN0M2Ni4zODY1IDYuOTEzNTMgNjIuNTg4MiA0LjI4NTYxIDU4LjAwMDQgNC4yNzU3SDU3Ljk4MTFDNTcuNjY1MSA0LjI3NTcgNTcuMzQ5NiA0LjMwNTQ2IDU3LjAyMzcgNC4zMzUyQzU2Ljg4NTUgNC4xNzY1NCA1Ni43NTczIDQuMDA3OTUgNTYuNjA5NyAzLjg1OTJDNTQuNjA2OCAxLjcwNzI4IDUyLjA0MTcgMC42NjYwMzQgNDguOTczNSAwLjc1NTI4NkM0My4wNDQgMC45MjM4NzEgMzcuMTQ0MyA1LjIyNzczIDMyLjM1OTQgMTIuODczNUMyOC45ODUzIDE4LjI0ODMgMjYuNDMgMjUuMDExNSAyNS42OTk5IDMwLjIzNzZDMTguODkyNiAzMi4zNTk3IDE0LjEyNzQgMzMuODM3MyAxNC4wMjg3IDMzLjg2N0MxMC41OTU0IDM0Ljk0OCAxMC40ODY5IDM1LjA1NzEgMTAuMDMzMSAzOC4zMDk3QzkuNjg3NzYgNDAuNzY5MSAwLjcwMDAxMiAxMTAuNjQyIDAuNzAwMDEyIDExMC42NDJMNzYuMDQ0OSAxMjMuNzQyTDEwOC43MDEgMTE1LjU4QzEwOC43MTEgMTE1LjU5IDk1LjM4MjEgMjUuMDUxMSA5NS4zMDM0IDI0LjQyNjRaTTY2Ljk1ODUgMTcuMzk1NUM2NS4yMjI2IDE3LjkzMSA2My4yNDk0IDE4LjU0NTggNjEuMTA4MyAxOS4yMjAxQzYxLjA2ODcgMTYuMjA1NCA2MC43MDM3IDEyLjAwMDggNTkuMzAzIDguMzgxMTlDNjMuODExNSA5LjIyNDE0IDY2LjAyMTUgMTQuMzQxMSA2Ni45NTg1IDE3LjM5NTVaTTU3LjE3MTggMjAuNDM5OUM1My4yMjU0IDIxLjY2OTYgNDguOTE0IDIzLjAwODMgNDQuNTkzIDI0LjM1NjlDNDUuODA2NSAxOS42NzYzIDQ4LjExNTEgMTUuMDE1NSA1MC45NDY3IDExLjk3MUM1Mi4wMDIxIDEwLjg0MDYgNTMuNDcyMSA5LjU3MTIxIDU1LjIxODQgOC44NDcyNkM1Ni44NTYzIDEyLjI3ODUgNTcuMjExNSAxNy4xNDc1IDU3LjE3MTggMjAuNDM5OVpNNDkuMTAxOCA0LjcxMjA0QzUwLjQ5MjUgNC42ODIyOSA1MS42NjY4IDQuOTg5NjcgNTIuNjYzMyA1LjY1NDEyQzUxLjA2NSA2LjQ4NzE0IDQ5LjUxNTggNy42ODcwNCA0OC4wNTU5IDkuMjUzODlDNDQuMjg3MSAxMy4zMDk4IDQxLjQwNjMgMTkuNjE2OCA0MC4yNTIgMjUuNjk1N0MzNi42NjA5IDI2LjgxNjMgMzMuMTQ4NiAyNy45MDcxIDI5LjkyMjUgMjguOTA4N0MzMS45NjQ3IDE5LjM0OTEgMzkuOTQ2MiA0Ljk3OTc5IDQ5LjEwMTggNC43MTIwNFoiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8xMV8xMykiIGZpbGwtb3BhY2l0eT0iMC40IiBzdHlsZT0ibWl4LWJsZW5kLW1vZGU6b3ZlcmxheSIvPgo8cGF0aCBkPSJNOTQuMjAzOCAyMy40MzI3QzkzLjc2MDEgMjMuMzkzMSA4NS4wNDg2IDIzLjI2NDEgODUuMDQ4NiAyMy4yNjQxQzg1LjA0ODYgMjMuMjY0MSA3Ny43Njc1IDE2LjE1MzkgNzcuMDQ3NCAxNS40Mjk5Qzc2Ljc4MDkgMTUuMTYyMiA3Ni40MTU5IDE1LjAyMzQgNzYuMDMxIDE0Ljk2MzlWMTIzLjc1TDEwOC42NzcgMTE1LjU4OEMxMDguNjc3IDExNS41ODggOTUuMzU4MyAyNS4wNDkxIDk1LjI2OTIgMjQuNDM0M0M5NS4xOTA0IDIzLjgxOTUgOTQuNjQ3NiAyMy40NzI0IDk0LjIwMzggMjMuNDMyN1oiIGZpbGw9InVybCgjcGFpbnQxX2xpbmVhcl8xMV8xMykiIGZpbGwtb3BhY2l0eT0iMC4xOCIvPgo8cGF0aCBkPSJNNTcuOTUyNCA0MC4zMDg1TDU0LjE2NCA1NC41Njg3QzU0LjE2NCA1NC41Njg3IDQ5LjkzMTMgNTIuNjM0OSA0NC45MTk2IDUyLjk1MjRDMzcuNTY5NyA1My40MTgxIDM3LjQ5MDcgNTguMDc5NCAzNy41NTk3IDU5LjI0OTRDMzcuOTY0MyA2NS42MjU4IDU0LjY1NzMgNjcuMDI0IDU1LjU5NDMgODEuOTU4N0M1Ni4zMzQzIDkzLjcwOTcgNDkuMzg5IDEwMS43NTIgMzkuMzk0OCAxMDIuMzg3QzI3LjM5OCAxMDMuMTUgMjAuNzg3OSA5Ni4wMzAzIDIwLjc4NzkgOTYuMDMwM0wyMy4zMzMzIDg1LjE1MTlDMjMuMzMzMyA4NS4xNTE5IDI5Ljk4MjggOTAuMTk5NSAzNS4zMTA0IDg5Ljg1MjFDMzguNzgzMSA4OS42MzM5IDQwLjAyNjIgODYuNzg4MiAzOS45MDc4IDg0Ljc3NUMzOS4zODQ5IDc2LjQ1NDggMjUuNzg5OSA3Ni45NDA1IDI0LjkzMTYgNjMuMjc1N0MyNC4yMTEzIDUxLjc3MjQgMzEuNzI5MSA0MC4xMTAxIDQ4LjMxMzUgMzkuMDU5QzU0LjY3NzEgMzguNjcyMiA1Ny45NTI0IDQwLjMwODUgNTcuOTUyNCA0MC4zMDg1WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTU3Ljk1MjQgNDAuMzA4NUw1NC4xNjQgNTQuNTY4N0M1NC4xNjQgNTQuNTY4NyA0OS45MzEzIDUyLjYzNDkgNDQuOTE5NiA1Mi45NTI0QzM3LjU2OTcgNTMuNDE4MSAzNy40OTA3IDU4LjA3OTQgMzcuNTU5NyA1OS4yNDk0QzM3Ljk2NDMgNjUuNjI1OCA1NC42NTczIDY3LjAyNCA1NS41OTQzIDgxLjk1ODdDNTYuMzM0MyA5My43MDk3IDQ5LjM4OSAxMDEuNzUyIDM5LjM5NDggMTAyLjM4N0MyNy4zOTggMTAzLjE1IDIwLjc4NzkgOTYuMDMwMyAyMC43ODc5IDk2LjAzMDNMMjMuMzMzMyA4NS4xNTE5QzIzLjMzMzMgODUuMTUxOSAyOS45ODI4IDkwLjE5OTUgMzUuMzEwNCA4OS44NTIxQzM4Ljc4MzEgODkuNjMzOSA0MC4wMjYyIDg2Ljc4ODIgMzkuOTA3OCA4NC43NzVDMzkuMzg0OSA3Ni40NTQ4IDI1Ljc4OTkgNzYuOTQwNSAyNC45MzE2IDYzLjI3NTdDMjQuMjExMyA1MS43NzI0IDMxLjcyOTEgNDAuMTEwMSA0OC4zMTM1IDM5LjA1OUM1NC42NzcxIDM4LjY3MjIgNTcuOTUyNCA0MC4zMDg1IDU3Ljk1MjQgNDAuMzA4NVoiIGZpbGw9InVybCgjcGFpbnQyX2xpbmVhcl8xMV8xMykiIGZpbGwtb3BhY2l0eT0iMC4yNSIvPgo8cGF0aCBkPSJNNDguMzI3OSAzOS4zMDI2QzUxLjQ4NTkgMzkuMTEwNiA1My44NzI5IDM5LjQyMjIgNTUuNDY1NiAzOS43NzgxQzU2LjI2MjEgMzkuOTU2MSA1Ni44NjA1IDQwLjE0NTkgNTcuMjU3NiA0MC4yODk5QzU3LjQzMDYgNDAuMzUyNiA1Ny41NjU1IDQwLjQwNjQgNTcuNjYxOSA0MC40NDcxTDUzLjk5ODggNTQuMjMzMkM1My44NzUzIDU0LjE4MjcgNTMuNzExMiA1NC4xMTY2IDUzLjUwOTYgNTQuMDQxOEM1My4wMjgxIDUzLjg2MzEgNTIuMzM0NCA1My42MjgzIDUxLjQ4MzIgNTMuNDA0MUM0OS43ODIzIDUyLjk1NjEgNDcuNDQzOSA1Mi41NDY5IDQ0LjkwNDEgNTIuNzA3OEM0MS4xNzQ0IDUyLjk0NDEgMzkuMjM3NyA1NC4yNTEgMzguMjU0NyA1NS42OTlDMzcuMjgwMSA1Ny4xMzQ3IDM3LjI3OTUgNTguNjU3NiAzNy4zMTUyIDU5LjI2MzVWNTkuMjY1NEMzNy40MjM4IDYwLjk3MjkgMzguNjIxNiA2Mi4zMTQzIDQwLjI2NjQgNjMuNTgxOEM0MS4wOTM1IDY0LjIxOTIgNDIuMDQ5MyA2NC44NDkxIDQzLjA2MzMgNjUuNTA0N0M0NC4wNzk4IDY2LjE2MTkgNDUuMTU2MiA2Ni44NDYxIDQ2LjIzNzEgNjcuNTk2NUM1MC41NTU4IDcwLjU5NDUgNTQuODg3OSA3NC42MTkzIDU1LjM0OTQgODEuOTc0NEM1NS43MTYgODcuNzk3NyA1NC4xNzgyIDkyLjY4MjQgNTEuMzI5OSA5Ni4xODYzQzQ4LjQ4MjMgOTkuNjg5MSA0NC4zMTIxIDEwMS44MjkgMzkuMzc5NyAxMDIuMTQyQzMzLjQzNDggMTAyLjUyMSAyOC44Mjc0IDEwMC45NDUgMjUuNzA3OCA5OS4yNzgxQzI0LjE0NzggOTguNDQ0NCAyMi45NTk3IDk3LjU4NzUgMjIuMTYyOSA5Ni45NDAyQzIxLjc2NDUgOTYuNjE2NyAyMS40NjM1IDk2LjM0NjMgMjEuMjYzNSA5Ni4xNTdDMjEuMTc0NiA5Ni4wNzI5IDIxLjEwNjQgOTYuMDA0MSAyMS4wNTc0IDk1Ljk1NDlMMjMuNDg3MSA4NS41NjcyQzIzLjY4MTQgODUuNzA2IDIzLjk2NDIgODUuOTAzOCAyNC4zMjAxIDg2LjEzOTVDMjUuMDMxOSA4Ni42MTA2IDI2LjAzNzQgODcuMjM1NCAyNy4yMTA4IDg3Ljg0OTRDMjkuNDc0IDg5LjAzMzggMzIuNDAyMyA5MC4xOTk2IDM1LjA2OTIgOTAuMTA5MkwzNS4zMjYgOTAuMDk2NUMzNy4xMzQ1IDg5Ljk4MjggMzguMzgwMSA4OS4xODExIDM5LjE1MzEgODguMTMyNkMzOS45MjA1IDg3LjA5MTYgNDAuMjE0NCA4NS44MTg1IDQwLjE1MjIgODQuNzYwNkg0MC4xNTMxTDQwLjE1MjIgODQuNzU5NkM0MC4wMTY1IDgyLjYwMTkgMzkuMDI5OCA4MS4wMTg1IDM3LjYzOTUgNzkuNjUyMkMzNi4yNjE0IDc4LjI5OCAzNC40NTg5IDc3LjEzMTkgMzIuNjkxMiA3NS44MzE4QzMwLjkxMTcgNzQuNTIzMSAyOS4xNDE1IDczLjA2MiAyNy43NjE1IDcxLjA4OTdDMjYuMzg0NSA2OS4xMjEyIDI1LjM4ODQgNjYuNjMyNSAyNS4xNzY2IDYzLjI2MDZDMjQuODIwMSA1Ny41NjY0IDI2LjUwMjYgNTEuODM5NyAzMC4zMTkyIDQ3LjQwOEMzNC4xMzM1IDQyLjk3OTEgNDAuMDk0NCAzOS44MjU1IDQ4LjMyODkgMzkuMzAzNUw0OC4zMjc5IDM5LjMwMjZaIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjAuNDkwNTEzIi8+CjwvZz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8xMV8xMyIgeDE9IjU0LjcwMDYiIHkxPSIwLjc1IiB4Mj0iNTQuNzAwNiIgeTI9IjEyMy43NDIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjI1IiBzdG9wLW9wYWNpdHk9IjAiLz4KPHN0b3Agb2Zmc2V0PSIxIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQxX2xpbmVhcl8xMV8xMyIgeDE9IjkyLjM1NDIiIHkxPSIxNC45NjM5IiB4Mj0iOTYuNTY0NyIgeTI9IjE1Ni44NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcC8+CjxzdG9wIG9mZnNldD0iMSIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfMTFfMTMiIHgxPSIzOS4zNzAxIiB5MT0iMzguOTk5OCIgeDI9IjM5LjM3MDEiIHkyPSIxMDIuNDQ0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIG9mZnNldD0iMC4yNDUxOTIiIHN0b3AtY29sb3I9IiM1N0M1MTgiIHN0b3Atb3BhY2l0eT0iMCIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1N0M1MTgiLz4KPC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xMV8xMyI+CjxyZWN0IHdpZHRoPSIxMDkuNSIgaGVpZ2h0PSIxMjQuNSIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K';
 const SHOP_ID='393838659';
 const STORE='bs3dfv-49.myshopify.com';
-const REG='Dec 7, 2026', EXP='Dec 7, 2027';
+const REG='Dec 8, 2026', EXP='Dec 8, 2027';
 const HERO='store';
-const FREE={term:'1 year',list:'$49.99',renew:'$49.99'};
+const FREE={term:'1st year',list:'$49.99',renew:'$49.99'};
 const RESERVED=['yoga','lotus','shop','store','debutify','shopify','zen'];
 const PLANS={
  growth:{name:'Growth',tag:'For small teams scaling up',rep:'Replaces $75+/mo in apps',m:31.20,a:27.30,was:39,feat:['Agentic AI store builder','Includes 29 growth-exclusive widgets & sections + 26 free widgets & sections','Basic support']},
@@ -685,22 +784,26 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const $=s=>document.querySelector(s);
 
 /* ---------- state ---------- */
-function freshMaf(){return{popup:false,step:1,done:false,err:null,v:{street:'221 Maple Street',city:'Portland',region:'OR',zip:'97205',country:'United States',phone:'+1 503 555 0142',cname:'Maya Chen',card:'4242 4242 4242 4242',exp:'12/30',cvc:'123'}}}
-function freshPanel(){return{signedIn:false,pw:'Demo-pass-2026',pw2:'Demo-pass-2026',view:'list',tab:'overview',dnsTab:'ns',openGroup:'A',lock:true,code:false,search:'',dialog:null,f:{type:'A',host:'',value:'',ttl:'Auto',fsrc:'',fdst:'',ns1:'ns19.domain.store',ns2:'ns20.domain.store',nsMode:'default',tried:false},
- records:[{type:'A',host:'@',value:'192.0.2.10',ttl:'Auto'},{type:'A',host:'www',value:'192.0.2.10',ttl:'Auto'},{type:'AAAA',host:'@',value:'2001:db8::10',ttl:'Auto'},{type:'MX',host:'@',value:'10 mail.example.com',ttl:'1 hour'},{type:'TXT',host:'@',value:'v=spf1 include:example.com ~all',ttl:'1 hour'}],
- fwd:null}}
+function freshReg(){return{org:'',phone:'+1 503 555 0142',street:'221 Maple Street',city:'Portland',region:'OR',zip:'97205',country:'United States'}}
+const REG_NEED=['name','email','reg.phone','reg.street','reg.city','reg.region','reg.zip','reg.country'];
+function freshPanel(){return{signedIn:true,view:'list',tab:'overview',dnsTab:'ns',openGroup:'A',lock:true,code:true,search:'',collapsed:false,dialog:null,confirm:null,acct:false,msg:null,
+ chat:{open:false,conv:false,menu:false,replies:[]},contact:null,cf:null,nsMode:'default',ns:['ns19.domain.store','ns20.domain.store'],nsDraft:['ns19.domain.store','ns20.domain.store'],
+ rid:6,editId:null,rf:{type:'A',host:'',value:'',ttl:'1 hour',pri:'10'},tried:false,
+ records:[{id:1,type:'A',host:'@',value:'192.0.2.1',ttl:'1 hour',pri:''},{id:2,type:'A',host:'www',value:'192.0.2.1',ttl:'2 hours',pri:''},{id:3,type:'AAAA',host:'@',value:'2001:db8::1',ttl:'1 hour',pri:''},{id:4,type:'MX',host:'@',value:'mx1.domain.store',ttl:'1 hour',pri:'10'},{id:5,type:'MX',host:'@',value:'mx2.domain.store',ttl:'1 hour',pri:'20'},{id:6,type:'TXT',host:'@',value:'v=spf1 include:domain.store ~all',ttl:'1 hour',pri:''}],
+ fwd:[{src:'',dst:'https://www.anotherdomain.store'},{src:'www',dst:'https://shop.example.com'}],ff:{src:'',dst:''},ef:null,fi:null,
+ dnssec:[],df:{keyTag:'',alg:'13',dt:'2',digest:''},sid:0}}
 function freshShop(){return{dlg:false,input:'',err:null}}
 function freshState(){return{
  run:0,tab:'partner',sup:null,review:false,page:'home',modal:null,
  prompt:'Create a clean and modern Shopify store for a yoga accessories brand with a calming color palette.',
  themeGenerated:false,cycle:'annual',planSel:'growth',plan:null,paid:false,
- pay:{name:'Maya Chen',email:'radixbizdev@gmail.com',number:'4242 4242 4242 4242',exp:'12/30',cvc:'123',err:null},
- name:'Maya Chen',email:'radixbizdev@gmail.com',
+ pay:{name:'Maya Chen',email:'maya@mayachen.co',number:'4242 4242 4242 4242',exp:'12/30',cvc:'123',err:null},
+ name:'Maya Chen',email:'maya@mayachen.co',
  q:'lotusloop',sq:null,sel:null,taken:[],consent:false,afterReg:null,
  dom:{stage:'home',notice:null},
- registered:null,raaVerified:false,published:false,connected:false,shop:freshShop(),
- maf:freshMaf(),panel:freshPanel(),
- tg:{taken:false,regFail:false,payFail:false,cardFail:false,raa:true},
+ registered:null,published:false,connected:false,shop:freshShop(),
+ reg:freshReg(),panel:freshPanel(),renewals:0,
+ tg:{taken:false,regFail:false,payFail:false},
  read:{},mailOpen:null,toast:null,
  flags:{}
 }}
@@ -708,30 +811,32 @@ let S=freshState();
 const get=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],S);
 function set(p,v){const ks=p.split('.');const l=ks.pop();const o=ks.reduce((o,k)=>o[k],S);o[l]=v}
 const emailOk=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v||''));
-function valid(p){const v=get(p);if(p==='email'||p==='pay.email')return emailOk(v);if(typeof v==='boolean')return v;return v!=null&&String(v).trim()!==''}
+function valid(p){if(p==='reg.org')return true;const v=get(p);if(p==='email'||p==='pay.email')return emailOk(v);if(typeof v==='boolean')return v;return v!=null&&String(v).trim()!==''}
 
 /* ---------- derived ---------- */
-const mafOut=()=>!!S.registered&&!S.maf.done;
-const raaOut=()=>!!S.registered&&S.tg.raa&&!S.raaVerified;
-function status(){if(!S.registered)return null;if(mafOut())return{k:'action',label:'Action required'};if(raaOut())return{k:'pending',label:'Pending verification'};return{k:'active',label:'Active'}}
+function status(){if(!S.registered)return null;return{k:'active',label:'Active'}}
 const badge=()=>{const s=status();return s?'<span class="st st-'+s.k+'">'+s.label+'</span>':''};
 const cleanQ=q=>String(q||'').toLowerCase().trim().replace(/\.[a-z]+$/,'').replace(/[^a-z0-9-]/g,'').replace(/^-+|-+$/g,'');
 function isAvail(d){const[b,t]=d.split('.');if(S.taken.includes(d))return false;if(RESERVED.includes(b)&&t===HERO)return false;return true}
-function offerLine(){return 'Free for '+FREE.term+', renews at '+FREE.renew+'/yr'}
+function offerLine(){return 'Free '+FREE.term+', renews at '+FREE.renew+'/yr'}
 /* .store only, available names only: the exact name when free, plus up to three available variations */
 function results(){const b=S.sq||cleanQ(S.q)||'lotusloop';const hero=b+'.'+HERO;const heroOk=isAvail(hero);const more=['get'+b,b+'hq','shop'+b,'the'+b,b+'co'].map(x=>x+'.'+HERO).filter(isAvail).slice(0,3);return{b,hero,heroOk,more}}
 const firstName=()=>String(S.name||'').trim().split(/\s+/)[0]||'there';
-function emails(){const l=[];if(S.registered){l.push({id:'setup',from:'Namify',subject:'Finish setting up '+S.registered.domain,time:'Just now'});if(S.tg.raa)l.push({id:'raa',from:'Namify',subject:'Verify your email address for '+S.registered.domain,time:'Just now'})}
- if(S.paid)l.push({id:'receipt',from:'Debutify',subject:'Your Debutify receipt — '+PLANS[S.plan].name+' plan',time:'Just now'});return l}
+function emails(){const l=[];
+ if(S.paid)l.push({id:'receipt',from:'Debutify',subject:'Your Debutify receipt — '+PLANS[S.plan].name+' plan',time:'Just now'});
+ if(S.registered&&S.renewals>0)l.push({id:'renewal',from:'Debutify',subject:'Your domain renewal receipt — '+S.registered.domain,time:'Just now'});return l}
+function curContact(){const c=S.panel.contact;if(c)return c;const v=S.reg;return{name:S.name,email:S.email,phone:v.phone,address:v.street+', '+v.city+', '+v.region+' '+v.zip+', '+v.country}}
+function pmsg(t){const p=S.panel;p.msg=t;const n=++p.sid;later(2500,()=>{if(S.panel===p&&p.sid===n){p.msg=null;render()}})}
 const unread=()=>emails().filter(e=>!S.read[e.id]).length;
 
 function curStep(){
+ if(S.modal==='renew'||S.modal==='renewing'||S.modal==='renewed')return 12;
  if(S.tab==='shopify')return 11;
  if(S.tab==='namify')return 10;
  if(S.page==='home')return S.modal==='paywall'?3:(S.modal==='theme'||S.modal==='publishing'||S.modal==='published')?2:1;
  if(S.page==='plans')return(S.modal==='checkout'||S.modal==='paying'||S.modal==='planSuccess')?5:4;
  const g=S.dom.stage;if(g==='home'||g==='list')return g==='list'?9:6;if(g==='results')return 7;if(g==='success')return 9;return 8}
-function doneStep(n){const f=S.flags;return[0,!!S.themeGenerated,!!(f.pub||S.paid),!!(f.paywall||S.paid),!!(f.planChosen||S.paid),!!S.paid,!!(S.paid&&f.domainVisited),!!f.searched,!!(f.details||S.registered),!!S.registered,!!f.panelOpened,!!S.connected][n]}
+function doneStep(n){const f=S.flags;return[0,!!S.themeGenerated,!!(f.pub||S.paid),!!(f.paywall||S.paid),!!(f.planChosen||S.paid),!!S.paid,!!(S.paid&&f.domainVisited),!!f.searched,!!(f.details||S.registered),!!S.registered,!!f.panelOpened,!!S.connected,!!S.renewals][n]}
 
 /* ---------- pulse cue: the one control the viewer should use next ---------- */
 function cue(){
@@ -743,6 +848,9 @@ function cue(){
   if(m==='paywall')return 'upgrade';
   if(m==='checkout')return 'pay';
   if(m==='planSuccess')return 'claim';
+  if(m==='renew')return 'renewPay';
+  if(m==='renewed')return 'renewDone';
+  if(m==='renewing')return null;
   if(m==='published')return(S.registered&&!S.connected)?'connectShopify':'pubDone';
   if(S.page==='home')return S.themeGenerated?null:'startBuild';
   if(S.page==='plans')return 'choosePlan:'+S.planSel;
@@ -752,15 +860,13 @@ function cue(){
   if(g==='results'){const r=results();return S.sel?'toDetails':'pick:'+(r.heroOk?r.hero:r.more[0])}
   if(g==='details')return S.consent===true?'register':'consent';
   if(g==='failed')return 'retry';
-  if(g==='success')return raaOut()?'openMail':'done';
-  if(g==='list'){if(raaOut())return 'openMail';if(mafOut())return 'setup';if(!S.published)return 'publishStore';if(!S.connected)return 'connectShopify'}
+  if(g==='success')return 'done';
+  if(g==='list'){if(!S.published)return 'publishStore';if(!S.connected)return 'connectShopify'}
   return null}
- if(S.tab==='mail'){if(!S.registered)return null;if(raaOut())return S.mailOpen==='raa'?'verifyEmail':'openEmail:raa';if(mafOut()&&S.mailOpen==='setup')return 'setupCta';return null}
+ if(S.tab==='mail')return null;
  if(S.tab==='namify'){
-  if(!S.registered)return null;if(!S.panel.signedIn)return 'signIn';
-  if(S.maf.popup)return S.maf.step===1?'mafNext':'mafSave';
-  if(S.panel.dialog)return null;
-  if(mafOut())return S.panel.view==='list'?'manageDom':(S.panel.tab==='overview'?'mafOpen':null);
+  if(!S.registered)return null;
+  if(S.panel.view==='list'&&!S.panel.collapsed&&!S.panel.dialog)return 'manageDom';
   return null}
  if(S.tab==='shopify'){if(S.connected)return null;return S.shop.dlg?'shopNext':'shopOpen'}
  return null}
@@ -784,11 +890,11 @@ function startRegistration(){
   else if(S.tg.regFail){S.tg.regFail=false;S.dom.stage='failed';S.afterReg=null}
   else{
    S.registered={domain:d,date:REG,exp:EXP,email:S.email,name:S.name};
-   S.dom.stage='success';S.maf=freshMaf();S.panel=freshPanel();S.raaVerified=false;S.connected=false;S.shop=freshShop();S.flags.registered=true;
+   S.dom.stage='success';S.panel=freshPanel();S.renewals=0;S.connected=false;S.shop=freshShop();S.flags.registered=true;
    const a=S.afterReg;S.afterReg=null;
-   if(a==='namify'){S.tab='namify';S.flags.panelOpened=true}
+   if(a==='namify'){S.tab='namify';S.flags.panelOpened=true;S.panel.view='details'}
    if(a==='shopify'){S.published=true;S.tab='shopify'}
-   if(a==='mail'){S.tab='mail';S.mailOpen=S.tg.raa?'raa':'setup';S.read[S.mailOpen]=true}
+   if(a==='renew'){S.dom.stage='list';S.modal='renew'}
   }
   render()});
 }
@@ -798,7 +904,7 @@ function proceedToRegister(after){
  if(S.registered){return true}
  ensureSearch();fillSel();
  if(!S.sel||!isAvail(S.sel)){S.dom.stage='results';return false}
- if(!valid('name')||!valid('email')){S.dom.stage='details';return false}
+ if(!REG_NEED.every(valid)){S.dom.stage='details';return false}
  S.consent=S.consent||'implied';S.afterReg=after||null;startRegistration();return false}
 
 function goStep(n){
@@ -817,24 +923,15 @@ function goStep(n){
  case 9:if(proceedToRegister(null)&&S.registered){S.dom.stage='success'}break;
  case 10:if(S.registered){openNamify(false)}else{proceedToRegister('namify')}break;
  case 11:if(S.registered){S.published=true;S.tab='shopify';S.shop=S.connected?S.shop:freshShop()}else{proceedToRegister('shopify')}break;
+ case 12:if(S.registered){S.tab='partner';S.page='domain';S.modal='renew';S.dom.stage='list';ensurePaid();S.flags.domainVisited=true}else{proceedToRegister('renew')}break;
  }
 }
-function openNamify(trigger){
- S.tab='namify';S.flags.panelOpened=true;
- if(trigger&&S.panel.signedIn&&mafOut()){S.maf.popup=true;S.maf.step=1;S.maf.err=null}
-}
-function supplementary(id){
- S.review=false;S.dom.notice=null;
- if(!S.registered){proceedToRegister(id==='raa'?'mail':'namify');S.sup=(S.dom.stage==='processing')?id:null;return}
- S.sup=id;
- if(id==='raa'){S.tab='mail';S.mailOpen=S.tg.raa?'raa':emails()[0]&&emails()[0].id;if(S.mailOpen)S.read[S.mailOpen]=true;if(!S.tg.raa)toast('RAA verification is switched off in Scenarios')}
- else{S.tab='namify';S.flags.panelOpened=true;
-  if(S.maf.done){toast('Domain setup is already complete. Use Replay to run it again.')}
-  else{S.panel.signedIn=true;S.panel.view='list';S.maf.popup=true;S.maf.step=1;S.maf.err=null}}
+function openNamify(){
+ S.tab='namify';S.flags.panelOpened=true;S.panel.view='details';S.panel.tab='overview';S.panel.dialog=null;S.panel.confirm=null;
 }
 function replay(){
  if(!S.registered){toast('Nothing to replay yet');return}
- S.registered=null;S.raaVerified=false;S.connected=false;S.shop=freshShop();S.maf=freshMaf();S.panel=freshPanel();S.consent=false;S.afterReg=null;S.sup=null;S.review=false;S.flags.registered=false;
+ S.registered=null;S.connected=false;S.shop=freshShop();S.renewals=0;S.panel=freshPanel();S.consent=false;S.afterReg=null;S.sup=null;S.review=false;S.flags.registered=false;
  S.flags.panelOpened=false;S.tab='partner';S.page='domain';S.modal=null;S.dom={stage:'details',notice:null};S.mailOpen=null;toast('Registration replayed from the details step')
 }
 function backToDebutify(from,msg){
@@ -874,46 +971,71 @@ const A={
  changeDomain(){S.dom.stage='results'},
  toDetails(){if(!S.sel)return;S.dom.stage='details';S.flags.details=true;S.dom.notice=null},
  backResults(){S.dom.stage='results'},
- register(){if(S.review)return;if(!['name','email','consent'].every(valid))return;startRegistration()},
+ register(){if(S.review)return;if(!REG_NEED.concat('consent').every(valid))return;startRegistration()},
  retry(){startRegistration()},
  chooseAnother(){S.dom.stage='results';S.dom.notice=null},
  done(){S.dom.stage='list';S.sup=null;S.review=false},
- manage(){S.sup=null;openNamify(true)},
- setup(){S.sup=null;openNamify(true)},
+ manage(){S.sup=null;openNamify()},
+ renew(){S.modal='renew'},
+ renewClose(){S.modal=null},
+ renewPay(){
+  S.modal='renewing';render();
+  later(1300,()=>{S.registered.exp=S.registered.exp.replace(/\d{4}$/,y=>String(+y+1));S.renewals++;S.flags.renewed=true;S.modal='renewed';render()})},
+ renewDone(){S.modal=null},
  connectShopify(){S.modal=null;S.tab='shopify';S.sup=null;S.flags.shopOpened=true},
- openMail(){S.tab='mail';S.mailOpen=S.tg.raa?'raa':'setup';S.read[S.mailOpen]=true},
  publishStore(){doPublish()},
  /* mail */
  openEmail(el){S.mailOpen=el.dataset.id;S.read[S.mailOpen]=true},
- verifyEmail(){S.raaVerified=true;toast('Email address verified');later(1300,()=>backToDebutify('mail',mafOut()?'Email verified. Add your address details to finish setup':'Email verified. Your domain is active'))},
- setupCta(){S.sup=null;S.tab='namify';S.flags.panelOpened=true;S.panel.view='list';if(S.panel.signedIn&&mafOut()){S.maf.popup=true;S.maf.step=1;S.maf.err=null}},
  claimMail(){S.tab='partner';S.page='domain';S.modal=null;S.flags.domainVisited=true;S.dom.stage=S.registered?'list':'home'},
  /* namify panel */
- signIn(){if(!(S.panel.pw&&S.panel.pw===S.panel.pw2&&S.panel.pw.length>=8))return;S.panel.signedIn=true;S.panel.view='list';if(mafOut()){S.maf.popup=true;S.maf.step=1;S.maf.err=null}},
- manageDom(){S.panel.view='details';S.panel.tab='overview'},
- nback(){S.panel.view='list'},
+  manageDom(){S.panel.view='details';S.panel.tab='overview'},
+ nback(){S.panel.view='list';S.panel.dialog=null;S.panel.confirm=null},
  ptab(el){S.panel.tab=el.dataset.t},
- dnsTab(el){if(el.dataset.t==='dnssec')return;S.panel.dnsTab=el.dataset.t},
+ dnsTab(el){S.panel.dnsTab=el.dataset.t},
  group(el){const g=el.dataset.g;S.panel.openGroup=S.panel.openGroup===g?null:g},
  lock(){S.panel.lock=!S.panel.lock},
  showCode(){S.panel.code=!S.panel.code},
- copyCode(){toast('Transfer code copied')},
- dlg(el){S.panel.dialog=el.dataset.d||null;S.panel.f.tried=false;if(el.dataset.d==='rec'){S.panel.f.host='';S.panel.f.value='';S.panel.f.type='A';S.panel.f.ttl='Auto'}if(el.dataset.d==='fwd'){S.panel.f.fsrc='';S.panel.f.fdst=''}},
- saveRec(){const f=S.panel.f;if(!f.host.trim()||!f.value.trim()){f.tried=true;return}S.panel.records.push({type:f.type,host:f.host.trim(),value:f.value.trim(),ttl:f.ttl});S.panel.openGroup=f.type;S.panel.dialog=null;toast('DNS record added')},
- saveFwd(){const f=S.panel.f;if(!f.fsrc.trim()||!f.fdst.trim()){f.tried=true;return}S.panel.fwd=S.panel.fwd||[];S.panel.fwd.push({src:f.fsrc.trim(),dst:f.fdst.trim()});S.panel.dialog=null;toast('Domain forwarding added')},
- nsMode(el){S.panel.f.nsMode=el.dataset.m},
- resend(){toast('Verification email sent to '+S.email);S.read.raa=false},
- /* mandatory activation */
- mafOpen(){S.maf.popup=true;S.maf.step=1;S.maf.err=null},
- mafClose(){S.maf.popup=false},
- mafNext(){if(!['maf.v.street','maf.v.city','maf.v.zip','maf.v.country','maf.v.phone'].every(valid))return;S.maf.step=2;S.maf.err=null},
- mafBack(){S.maf.step=1;S.maf.err=null},
- mafSave(){
-  if(!['maf.v.cname','maf.v.card','maf.v.exp','maf.v.cvc'].every(valid))return;
-  if(S.tg.cardFail){S.tg.cardFail=false;S.maf.err="We couldn't save this card. Please check the details or use a different card.";return}
-  S.maf.done=true;S.maf.popup=false;S.maf.err=null;toast('Address details saved');
-  later(1200,()=>backToDebutify('namify',raaOut()?'Setup complete. Verify your email to activate your domain':'Setup complete. Your domain is active'))},
- /* Shopify admin: connect existing domain (automatic, no DNS step) */
+ copyCode(){pmsg('Transfer code copied.')},
+ listCollapse(){S.panel.collapsed=!S.panel.collapsed},
+ acct(){S.panel.acct=!S.panel.acct},
+ acctItem(el){S.panel.acct=false;pmsg(el.dataset.m)},
+ kb(){const c=S.panel.chat;c.open=true;c.conv=true;c.menu=false},
+ chatToggle(){const c=S.panel.chat;c.open=!c.open;c.menu=false},
+ chatConv(){S.panel.chat.conv=true},
+ chatHome(){S.panel.chat.conv=false;S.panel.chat.menu=false},
+ chatClose(){const c=S.panel.chat;c.open=false;c.conv=false;c.menu=false},
+ chatMenu(){S.panel.chat.menu=!S.panel.chat.menu},
+ chatClear(){S.panel.chat.replies=[];S.panel.chat.menu=false},
+ chatReply(el){S.panel.chat.replies.push(el.dataset.m);pmsg('Your message was sent to support.')},
+ dlg(el){const p=S.panel,k=el.dataset.d||null;p.dialog=k;p.confirm=null;p.tried=false;
+  if(k==='ns'){p.nsDraft=p.ns.slice()}
+  if(k==='rec'){p.editId=null;p.rf={type:'A',host:'',value:'',ttl:'1 hour',pri:'10'}}
+  if(k==='fwd'){p.ff={src:'',dst:''}}
+  if(k==='dnssec'){p.df={keyTag:'',alg:'13',dt:'2',digest:''}}
+  if(k==='contact'){p.cf=Object.assign({},curContact())}},
+ dlgClose(){S.panel.dialog=null;S.panel.confirm=null},
+ nsMode(el){const p=S.panel;p.nsMode=el.dataset.m;if(p.nsMode==='default')p.nsDraft=['ns19.domain.store','ns20.domain.store']},
+ saveNs(){const p=S.panel;if(p.nsMode==='custom'&&!(p.nsDraft[0].trim()&&p.nsDraft[1].trim())){pmsg('Enter both nameservers.');return}p.ns=p.nsMode==='default'?['ns19.domain.store','ns20.domain.store']:p.nsDraft.map(x=>x.trim());p.dialog=null;pmsg('Nameservers updated.')},
+ editRec(el){const p=S.panel,r=p.records.find(x=>x.id===+el.dataset.id);if(!r)return;p.editId=r.id;p.rf={type:r.type,host:r.host,value:r.value,ttl:r.ttl,pri:r.pri||'10'};p.tried=false;p.dialog='rec'},
+ delRec(el){const p=S.panel;p.records=p.records.filter(x=>x.id!==+el.dataset.id)},
+ saveRec(){const p=S.panel,f=p.rf;if(!f.host.trim()||!f.value.trim()){p.tried=true;pmsg('Complete the host name and record value.');return}
+  const rec={type:f.type,host:f.host.trim(),value:f.value.trim(),ttl:f.ttl,pri:f.type==='MX'?f.pri:''};
+  if(p.editId!==null){p.records=p.records.map(x=>x.id===p.editId?Object.assign({},x,rec):x)}else{p.records.push(Object.assign({id:++p.rid},rec))}
+  p.openGroup=f.type;p.dialog=null;p.editId=null;p.tried=false},
+ saveFwd(){const p=S.panel,f=p.ff;if(!f.dst.trim()){p.tried=true;pmsg('Enter a destination web address.');return}
+  const dom=S.registered.domain;let s=f.src.trim().toLowerCase();s=!s?'':(s.includes(dom)?s.replace(dom,'').replace(/\.$/,''):s);
+  p.fwd.push({src:s,dst:f.dst.trim()});p.ff={src:'',dst:''};p.dialog=null;p.tried=false;pmsg('Domain forwarding was added.')},
+ editFwd(el){const p=S.panel,i=+el.dataset.i,x=p.fwd[i];if(!x)return;p.fi=i;p.ef={src:x.src?x.src+'.'+S.registered.domain:S.registered.domain,dst:x.dst};p.dialog='fwdEdit'},
+ saveFwdEdit(){const p=S.panel,dom=S.registered.domain;if(p.fi===null||!p.ef)return;let s=String(p.ef.src||'').trim().toLowerCase();s=s===dom?'':s.replace('.'+dom,'');p.fwd[p.fi]={src:s,dst:p.ef.dst.trim()||p.fwd[p.fi].dst};p.dialog=null;p.fi=null;p.ef=null;pmsg('Domain forwarding updated.')},
+ fwdDelAsk(){S.panel.confirm='fwdDel'},
+ fwdDelDo(){const p=S.panel;if(p.fi!==null)p.fwd.splice(p.fi,1);p.fi=null;p.ef=null;p.dialog=null;p.confirm=null},
+ delDomAsk(){S.panel.confirm='delDom'},
+ delDomDo(){S.panel.confirm=null;pmsg('Domain deletion is not available in this preview.')},
+ confirmNo(){S.panel.confirm=null},
+ saveContact(){const p=S.panel,f=p.cf;if(!f||!f.name.trim()||!f.email.trim()||!f.phone.trim()||!f.address.trim()){pmsg('Complete all contact fields.');return}p.contact=Object.assign({},f);p.dialog=null;pmsg('Contact details updated.')},
+ saveSec(){const p=S.panel,f=p.df;if(!f.keyTag.trim()||!f.digest.trim()){pmsg('Complete the key tag and digest.');return}p.dnssec.push({id:Date.now()+p.dnssec.length,keyTag:f.keyTag.trim(),alg:f.alg,dt:f.dt,digest:f.digest.trim()});p.df={keyTag:'',alg:'13',dt:'2',digest:''};p.dialog=null;pmsg('DNSSEC record added.')},
+ delSec(el){const p=S.panel;p.dnssec=p.dnssec.filter(x=>String(x.id)!==el.dataset.id)},
+   /* Shopify admin: connect existing domain (automatic, no DNS step) */
  shopOpen(){S.shop.dlg=true;S.shop.err=null;if(!S.shop.input)S.shop.input=S.registered?S.registered.domain:''},
  shopCancel(){S.shop.dlg=false;S.shop.err=null},
  shopNext(){
@@ -925,8 +1047,7 @@ const A={
   later(2600,()=>backToDebutify('shopify',S.registered.domain+' is connected to your Shopify store'))},
  /* presenter */
  step(el){goStep(+el.dataset.n)},
- sup(el){supplementary(el.dataset.id)},
- toggle(el){const k=el.dataset.k;S.tg[k]=!S.tg[k];if(k==='raa'&&S.registered&&!S.tg.raa)S.mailOpen=S.mailOpen==='raa'?'setup':S.mailOpen},
+ toggle(el){const k=el.dataset.k;S.tg[k]=!S.tg[k]},
  replay(){replay()},
  reset(){S.run++;const n=S.run;S=freshState();S.run=n;toastT=null}
 };
@@ -944,6 +1065,7 @@ function bindHandler(e){
  if(t.tagName==='INPUT'&&t.type!=='checkbox'&&t.type!=='radio')t.classList.toggle('err',!valid(t.dataset.bind));
  if(t.id==='prompt'){const c=document.getElementById('pcnt');if(c)c.textContent=t.value.length}
  refreshControls();
+ if(t.dataset.bind==='panel.rf.type')S.panel.rf.value='';
  if(t.dataset.rerender){const id=t.id,ss=t.selectionStart;render();const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(ss,ss)}catch(_){}}}
  if(t.dataset.bind==='tgsync')render();
 }
@@ -957,7 +1079,7 @@ function refreshControls(){
  document.querySelectorAll('[data-need]').forEach(b=>{const ok=b.dataset.need.split(',').every(valid);b.disabled=!ok;b.classList.toggle('is-disabled',!ok)});
 }
 /* ================= renderers ================= */
-const CORE=['Build a store','Theme generated','Upgrade prompt','Choose a plan','Checkout','Domain tab','Search & select','Your details','Registered','Manage domain','Connect in Shopify'];
+const CORE=['Build a store','Theme generated','Upgrade prompt','Choose a plan','Checkout','Domain tab','Search & select','Registrant details','Registered','Manage domain','Connect in Shopify','Renew domain'];
 function presenterHTML(){
  const cur=S.sup?0:curStep();
  let h='<div class="pz-h">Debutify × Namify<small>Free domain at Publish</small></div><div class="pz-g">CORE</div>';
@@ -979,7 +1101,7 @@ function partnerHTML(){
  const nav=(ico,l,chev,page,on)=>'<div class="d-ni'+(page?' link':'')+(on?' on':'')+'"'+(page?' data-action="nav" data-page="'+page+'" role="button"':'')+'>'+ic(ico)+l+(chev?ic('chev','chev'):'')+'</div>';
  const side='<aside class="d-side"><div class="d-logo"><img src="'+DEBUTIFY_LOGO+'" alt="Debutify"></div><div class="d-nav">'+
   nav('home','Home',0,'home',S.page==='home')+nav('star','Reviews',1)+nav('bulb','Product Research Center',1)+'<div class="d-hr"></div>'+nav('users','Partners',1)+'<div class="d-hr"></div>'+nav('trend','Analytics',1)+'<div class="d-hr"></div>'+nav('grid','Integrations',0)+nav('globe','Domain',0,'domain',S.page==='domain')+
-  '</div><div class="d-foot">'+nav('headset','Support Tickets',0)+'</div><div class="d-cred"><div class="r"><span>AI Credits</span><span>1 / 1</span></div><div class="d-bar"><i></i></div></div><div class="d-user"><div class="d-av">M</div><div><b>radixbizdev</b><span>radixbizdev@gmail.com</span></div></div></aside>';
+  '</div><div class="d-foot">'+nav('headset','Support Tickets',0)+'</div><div class="d-cred"><div class="r"><span>AI Credits</span><span>1 / 1</span></div><div class="d-bar"><i></i></div></div><div class="d-user"><div class="d-av">M</div><div><b>Maya Chen</b><span>maya@mayachen.co</span></div></div></aside>';
  const plan=S.paid?'<div class="a">You are on <b>'+PLANS[S.plan].name+' Plan</b><small>Billed '+(S.cycle==='annual'?'annually':'monthly')+'</small></div><button class="btn btn-o btn-sm" data-action="goPlans">Manage plan</button>':
   '<div class="a">You are on <b>Free Plan</b><small>Unlock more credits &amp; features</small></div><button class="btn btn-p btn-sm" data-action="goPlans">Upgrade Now</button>';
  const top='<div class="d-top"><span class="d-tgl">'+ic('side')+'</span><div class="d-plan">'+plan+'</div></div>';
@@ -988,13 +1110,13 @@ function reviewChip(){return(S.review&&S.page==='domain'&&S.registered)?'<div cl
 function pageHTML(){return S.page==='plans'?plansHTML():S.page==='domain'?domainHTML():homeHTML()}
 
 function homeHTML(){
- let h='<h1 class="d-h1" style="font-size:30px;margin-bottom:20px">Welcome back, radixbizdev !</h1><section class="hero"><h1>Build a store with <span class="acc">agentic</span><br>intelligence.</h1><p class="sub">Compose pages, sections, and styling from a single prompt - in minutes, not days. <span style="color:var(--p)">Gary AI</span> optimizes it for more sales.</p>'+
+ let h='<h1 class="d-h1" style="font-size:30px;margin-bottom:20px">Welcome back, Maya!</h1><section class="hero"><h1>Build a store with <span class="acc">agentic</span><br>intelligence.</h1><p class="sub">Compose pages, sections, and styling from a single prompt - in minutes, not days. <span style="color:var(--p)">Gary AI</span> optimizes it for more sales.</p>'+
  '<div class="pbox"><div class="ptabs"><div class="on">'+ic('bulb')+'AI Prompt</div><div>'+ic('link')+'Product URL</div><div>'+ic('grid2')+'Template</div></div>'+
  '<textarea id="prompt" data-bind="prompt" maxlength="500" placeholder="Describe your store… e.g. Build a sleek, modern Shopify store for premium tech gadgets with bold typography, dark accents, and a focus on innovation.">'+esc(S.prompt)+'</textarea><div class="cnt"><span id="pcnt">'+S.prompt.length+'</span> / 500</div>'+
  '<div class="pf"><span class="ref">'+ic('plus')+'Pick a reference template</span><span class="mdl">'+ic('spark')+'Claude Sonnet 5 '+ic('chev')+'</span><button class="btn btn-p'+pc('startBuild')+'" data-action="startBuild" data-need="prompt">Start building</button></div></div>'+
  '<div class="chips">'+['Yoga accessories','Tech gadgets','Luxury beauty','Home & decor'].map(t=>'<span class="chip" data-action="chip" data-t="'+(t==='Yoga accessories'?'Create a clean and modern Shopify store for a yoga accessories brand with a calming color palette.':'Create a modern Shopify store for '+t.toLowerCase().replace(' & ',' and ')+'.')+'">'+esc(t)+'</span>').join('')+'</div></section>';
  if(S.themeGenerated){h+='<div style="margin-top:34px"><div style="display:flex;align-items:flex-end"><div><h2 class="h2">Recent generations</h2><div class="muted" style="margin-top:4px;font-size:14.5px">Pick up where you left off — every prompt is saved automatically.</div></div><span style="margin-left:auto;color:var(--p);font-weight:600;font-size:14px">View all</span></div>'+
-  '<div class="tbl"><div class="th"><span>Prompt</span><span>Mode</span><span>Status</span><span>Created</span><span style="text-align:right">Actions</span></div><div class="tr"><div style="min-width:0"><b>'+esc(S.prompt)+'</b><small>'+STORE+'</small></div><span><span class="tag">Prompt</span></span><span><span class="tag ok">● Completed</span></span><span class="muted">Just now · 07/12/2026</span><span style="text-align:right;color:var(--ink3)">⋮</span></div></div></div>'}
+  '<div class="tbl"><div class="th"><span>Prompt</span><span>Mode</span><span>Status</span><span>Created</span><span style="text-align:right">Actions</span></div><div class="tr"><div style="min-width:0"><b>'+esc(S.prompt)+'</b><small>'+STORE+'</small></div><span><span class="tag">Prompt</span></span><span><span class="tag ok">● Completed</span></span><span class="muted">Just now · 08/12/2026</span><span style="text-align:right;color:var(--ink3)">⋮</span></div></div></div>'}
  return h}
 
 function plansHTML(){
@@ -1024,7 +1146,7 @@ function modalHTML(){
  if(m==='paywall')return ov('<div class="md pw"><button class="x" data-action="paywallCancel" aria-label="Close">'+ic('x')+'</button><div class="top"><span class="eb">'+ic('lock')+'Publishing is a paid feature</span><h2>Go live with your <span class="acc">own</span> domain</h2><p>Upgrade to publish your theme and we\'ll add a custom domain, free for your first year.</p>'+
   '<div class="ticket">'+ic('globe')+'<div class="n">yourbrand<em>.store</em></div><span class="fr">FREE</span></div></div>'+
   '<div class="bd"><ul class="ben"><li><span class="k">'+ic('check')+'</span><span><b>Publish your theme</b> to your Shopify store in one click</span></li><li><span class="k">'+ic('check')+'</span><span><b>A free .store domain</b> for your first year, included with every paid plan</span></li><li><span class="k">'+ic('check')+'</span><span><b>Search, register and manage it</b> right from the Domain tab</span></li></ul>'+
-  '<div class="btns"><button class="btn btn-o btn-lg" data-action="paywallCancel">Cancel</button><button class="btn btn-p btn-lg'+pc('upgrade')+'" data-action="upgrade">Upgrade &amp; claim free domain</button></div><p class="fine">Free for 1 year, then '+FREE.renew+'/yr. Available on every paid plan.</p></div></div>');
+  '<div class="btns"><button class="btn btn-o btn-lg" data-action="paywallCancel">Cancel</button><button class="btn btn-p btn-lg'+pc('upgrade')+'" data-action="upgrade">Upgrade &amp; claim free domain</button></div><p class="fine">Free 1st year, then '+FREE.renew+'/yr. Available on every paid plan.</p></div></div>');
  if(m==='checkout'||m==='paying'){
   const p=PLANS[S.planSel],pr=S.cycle==='annual'?p.a:p.m,total=S.cycle==='annual'?pr*12:pr,busy=m==='paying';
   return ov('<div class="md co"><button class="x" data-action="closeModal" aria-label="Close"'+(busy?' disabled':'')+'>'+ic('x')+'</button><div class="l"><h3>Order summary</h3><div class="muted" style="font-size:13.5px">'+p.name+' plan · billed '+(S.cycle==='annual'?'annually':'monthly')+'</div>'+
@@ -1036,27 +1158,34 @@ function modalHTML(){
    '<button class="btn btn-p btn-lg'+pc('pay')+'" style="width:100%" data-action="pay" data-need="pay.name,pay.email,pay.number,pay.exp,pay.cvc"'+(busy?' disabled':'')+'>'+(busy?'Processing…':'Pay '+money(total))+'</button><div class="secure">Demo card only. No real payment is taken.</div></div></div>')}
  if(m==='planSuccess'){const p=PLANS[S.plan];return ov('<div class="md" style="max-width:480px;text-align:center;padding:34px 30px 26px"><div class="c" style="width:60px;height:60px;border-radius:50%;background:#10B26F;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 16px"><span style="width:28px;height:28px;display:flex">'+ic('check').replace('class="i"','class="i" style="width:28px;height:28px;stroke-width:2.6"')+'</span></div>'+
   '<h2 style="font-size:26px;letter-spacing:-.025em;margin:0 0 6px;font-weight:600">You\'re on '+p.name+'</h2><p class="muted" style="margin:0 0 20px;font-size:15px;line-height:1.5">Publishing is unlocked. Your free domain is ready to claim.</p>'+
-  '<div class="ticket" style="margin-bottom:22px">'+ic('globe')+'<div class="n">your free domain</div><span class="fr">1 YEAR</span></div>'+
+  '<div class="incl"><div class="g">'+ic('gift')+'</div><div><small>Included with your plan</small><b>Free .store domain</b><span>Free 1st year, then '+FREE.renew+'/yr</span></div></div>'+
   '<button class="btn btn-p btn-lg'+pc('claim')+'" style="width:100%" data-action="claim">Claim your free domain</button><button class="btn btn-g" style="margin-top:8px" data-action="publishFromPlan">Publish theme first</button></div>')}
+ if(m==='renew'||m==='renewing'){
+  const r=S.registered;if(!r)return'';
+  const busy=m==='renewing',ny=r.exp.replace(/\d{4}$/,y=>String(+y+1)),last4=String(S.pay.number).replace(/\D/g,'').slice(-4);
+  return ov('<div class="md" style="max-width:460px"><button class="x" data-action="renewClose" aria-label="Close"'+(busy?' disabled':'')+'>'+ic('x')+'</button><h3 style="margin:0 0 4px;font-size:21px;letter-spacing:-.02em">Renew '+esc(r.domain)+'</h3><div class="muted" style="font-size:14px;line-height:1.5">Renewals are charged to the card on your account.</div>'+
+   '<div class="sum"><div class="ln"><span>Current expiry</span><b>'+r.exp+'</b></div><div class="ln"><span>Renewal term</span><b>1 year</b></div><div class="ln"><span>New expiry</span><b>'+ny+'</b></div><div class="ln"><span>Billed to</span><b>Card ending '+last4+'</b></div><div class="ln tot"><span>Due today</span><b>'+FREE.renew+'</b></div></div>'+
+   '<div style="display:flex;gap:10px;margin-top:22px"><button class="btn btn-o btn-lg" style="flex:1" data-action="renewClose"'+(busy?' disabled':'')+'>Cancel</button><button class="btn btn-p btn-lg'+pc('renewPay')+'" style="flex:1.4" data-action="renewPay"'+(busy?' disabled':'')+'>'+(busy?'Processing…':'Renew for '+FREE.renew)+'</button></div><div class="secure">Demo card only. No real payment is taken.</div></div>')}
+ if(m==='renewed'){const r=S.registered;if(!r)return'';return ov('<div class="md" style="max-width:440px;text-align:center;padding:32px 28px 24px"><div style="width:56px;height:56px;border-radius:50%;background:#10B26F;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">'+ic('check').replace('class="i"','class="i" style="width:26px;height:26px;stroke-width:2.6"')+'</div><h3 style="margin:0 0 6px;font-size:22px;letter-spacing:-.02em">'+esc(r.domain)+' renewed</h3><p class="muted" style="margin:0 0 20px;font-size:14.5px;line-height:1.5">It now expires on <b style="color:var(--ink)">'+r.exp+'</b>. A receipt was sent to '+esc(S.email)+'.</p><button class="btn btn-p btn-lg'+pc('renewDone')+'" style="width:100%" data-action="renewDone">Done</button></div>')}
  if(m==='publishing')return ov('<div class="md" style="max-width:380px;text-align:center;padding:34px 26px"><span class="sp"></span><h3 style="margin:18px 0 4px;font-size:18px">Publishing your theme…</h3><div class="muted" style="font-size:14px">Pushing it to '+STORE+'</div></div>');
  if(m==='published')return ov('<div class="md" style="max-width:420px;text-align:center;padding:32px 28px 24px"><div style="width:56px;height:56px;border-radius:50%;background:#10B26F;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">'+ic('check').replace('class="i"','class="i" style="width:26px;height:26px;stroke-width:2.6"')+'</div><h3 style="margin:0 0 6px;font-size:22px;letter-spacing:-.02em">Theme published</h3><p class="muted" style="margin:0 0 20px;font-size:14.5px;line-height:1.5">Your store is available at <b style="color:var(--ink)">'+STORE+'</b>.</p>'+((S.registered&&!S.connected)?'<div class="nextc"><span class="nh">One last step</span><b>Connect '+esc(S.registered.domain)+' in Shopify</b><span>No DNS setup needed, it\'s automatic. Add the domain in Shopify and press Next.</span></div><button class="btn btn-p btn-lg'+pc('connectShopify')+'" style="width:100%" data-action="connectShopify">Connect in Shopify</button><button class="btn btn-g" style="margin-top:8px" data-action="pubDone">Later</button></div>':'<button class="btn btn-p btn-lg'+pc('pubDone')+'" style="width:100%" data-action="pubDone">Done</button></div>'));
  return''}
 
 /* ---------- Domain tab ---------- */
 const nameHTML=d=>{const i=d.indexOf('.');return esc(d.slice(0,i))+'<em>'+esc(d.slice(i))+'</em>'};
-function freePrice(){return '<b>Free</b><s>'+FREE.list+'</s>for '+FREE.term+' · renews at '+FREE.renew+'/yr'}
+function freePrice(){return '<b>Free</b><s>'+FREE.list+'</s>'+FREE.term+' · renews at '+FREE.renew+'/yr'}
 function domainHTML(){
  if(!S.paid)return '<div class="lockc"><div class="ic">'+ic('globe')+'</div><h2>Get a free domain with any paid plan</h2><p>Upgrade to claim a custom domain, free for your first year, and publish your store.</p><button class="btn btn-p btn-lg'+pc('goPlans')+'" data-action="goPlans">See plans</button></div>';
  const st=S.dom.stage;
- return st==='results'?domResults():st==='paidNote'?paidNote():st==='details'?domDetails():st==='processing'?domProcessing():st==='failed'?domFailed():st==='success'?domSuccess():st==='list'?domList():domHome()}
+ return st==='results'?domResults():st==='details'?domDetails():st==='processing'?domProcessing():st==='failed'?domFailed():st==='success'?domSuccess():st==='list'?domList():domHome()}
 function searchBar(cls){return '<div class="sbar'+(cls?' '+cls:'')+'"><div class="in">'+ic('search')+'<input id="q" data-bind="q" data-enter="search" value="'+esc(S.q)+'" placeholder="Search for a domain" autocomplete="off"></div><button class="btn btn-p'+(cls?'':' btn-lg')+pc('search')+'" data-action="search">Search</button></div>'}
 function domHome(){
  return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="shero"><span class="pill">'+ic('gift').replace('class="i"','class="i" style="width:14px;height:14px"')+'Free with your '+PLANS[S.plan].name+' plan</span><h1>Claim your <span class="acc">free</span> domain.</h1><p>Find the name your brand deserves. Your first year is on us.</p>'+searchBar('')+
  (S.dom.notice&&S.dom.notice.empty?'<div class="alert e" style="max-width:640px;margin:14px auto 0;text-align:left">'+ic('alert')+'<div>Enter a name to search for.</div></div>':'')+
- '<div class="trust"><span>'+ic('check')+'Free for 1 year</span><span>'+ic('check')+'Manage DNS and settings anytime</span><span>'+ic('check')+'No payment or card needed today</span></div></div></div>'}
+ '<div class="trust"><span>'+ic('check')+'Free 1st year</span><span>'+ic('check')+'Manage DNS and settings anytime</span><span>'+ic('check')+'No payment or card needed today</span></div></div></div>'}
 function altRow(d){
  const sel=S.sel===d;
- return '<div class="alt'+(sel?' sel':'')+'"><div class="nm">'+nameHTML(d)+'</div><span class="avl y"><i></i>Available</span><div class="pr"><b>Free</b> for '+FREE.term+' · renews at '+FREE.renew+'/yr</div><button class="btn '+(sel?'btn-p':'btn-o')+' btn-sm'+pc('pick:'+d)+'" data-action="pick" data-d="'+esc(d)+'">'+(sel?'Selected':'Select')+'</button></div>'}
+ return '<div class="alt'+(sel?' sel':'')+'"><div class="nm">'+nameHTML(d)+'</div><span class="avl y"><i></i>Available</span><div class="pr"><b>Free</b> '+FREE.term+' · renews at '+FREE.renew+'/yr</div><button class="btn '+(sel?'btn-p':'btn-o')+' btn-sm'+pc('pick:'+d)+'" data-action="pick" data-d="'+esc(d)+'">'+(sel?'Selected':'Select')+'</button></div>'}
 function domResults(){
  const r=results(),sel=S.sel;let h='<div class="dh"><h1 class="d-h1">Domain</h1>';
  if(S.dom.notice&&S.dom.notice.domain)h+='<div class="alert w" style="margin-bottom:14px">'+ic('alert')+'<div><b>'+esc(S.dom.notice.domain)+' is no longer available.</b> Nothing was registered. Choose another .store name to continue.</div></div>';
@@ -1069,99 +1198,156 @@ function domResults(){
  h+='<div class="bar">'+(sel?'<div class="sm"><b>'+esc(sel)+'</b><br>'+esc(offerLine())+'</div>':'<div class="sm">Select a domain to continue</div>')+'<button class="btn btn-p btn-lg'+pc('toDetails')+'" data-action="toDetails"'+(sel?'':' disabled')+'>Continue</button></div></div>';
  return h}
 function summaryCard(d,withChange){
- return '<div class="card sumcard"><div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center">Selected domain'+(withChange?'<button class="btn btn-g btn-sm" style="margin-left:auto;height:auto;padding:0;color:var(--p)" data-action="changeDomain">Change</button>':'')+'</div><div class="dn">'+nameHTML(d)+'</div><div class="kv"><div><span>Offer</span><b>Free for '+FREE.term+'</b></div><div><span>Renews at</span><b>'+FREE.renew+'/yr</b></div><div class="due"><span>Due today</span><b>$0.00</b></div></div></div>'}
+ return '<div class="card sumcard"><div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center">Selected domain'+(withChange?'<button class="btn btn-g btn-sm" style="margin-left:auto;height:auto;padding:0;color:var(--p)" data-action="changeDomain">Change</button>':'')+'</div><div class="dn">'+nameHTML(d)+'</div><div class="kv"><div><span>Offer</span><b>Free '+FREE.term+'</b></div><div><span>Renews at</span><b>'+FREE.renew+'/yr</b></div><div class="due"><span>Due today</span><b>$0.00</b></div></div></div>'}
 function domDetails(){
  const d=S.sel;if(!d)return domResults();
- return '<div class="dh"><button class="back" data-action="backResults">'+ic('left')+'Back to results</button><h1 class="d-h1">Your details</h1><div class="twocol"><div class="card"><h3>Who is this domain for?</h3><p class="s">We just need a few details to register '+esc(d)+'.</p>'+
-  '<div class="f"><label for="f-name">Full name</label><input id="f-name" data-bind="name" value="'+esc(S.name)+'" autocomplete="off"></div><div class="f"><label for="f-email">Email address</label><input id="f-email" data-bind="email" value="'+esc(S.email)+'" autocomplete="off"><span class="hint">We\'ll use this to verify your domain.</span></div>'+
-  '<div class="later">'+ic('info')+'<div>We\'ll ask for your address and a card later, in your domain settings. Nothing is charged today.</div></div>'+
+ const R=S.reg;
+ const fld=(id,label,bind,val)=>'<div class="f"><label for="f-'+id+'">'+label+'</label><input id="f-'+id+'" data-bind="'+bind+'" value="'+esc(val)+'" autocomplete="off"></div>';
+ const countries=['United States','Canada','United Kingdom','Australia','India','Germany'];
+ return '<div class="dh"><button class="back" data-action="backResults">'+ic('left')+'Back to results</button><h1 class="d-h1">Registrant details</h1><div class="twocol"><div class="card"><h3>Who is registering this domain?</h3><p class="s">Every domain registration needs accurate contact details. These become the registrant contact for '+esc(d)+'.</p>'+
+  '<div class="row2">'+fld('name','Full name','name',S.name)+fld('org','Organization (optional)','reg.org',R.org)+'</div>'+
+  '<div class="row2"><div class="f"><label for="f-email">Email address</label><input id="f-email" data-bind="email" value="'+esc(S.email)+'" autocomplete="off"><span class="hint">Used as the registrant contact for this domain.</span></div>'+fld('phone','Phone number','reg.phone',R.phone)+'</div>'+
+  fld('street','Street address','reg.street',R.street)+
+  '<div class="row2">'+fld('city','City','reg.city',R.city)+fld('region','State / region','reg.region',R.region)+'</div>'+
+  '<div class="row2">'+fld('zip','Postal / ZIP code','reg.zip',R.zip)+'<div class="f"><label for="f-country">Country</label><select id="f-country" data-bind="reg.country">'+countries.map(c=>'<option'+(R.country===c?' selected':'')+'>'+c+'</option>').join('')+'</select></div></div>'+
   '<label class="chk"><input type="checkbox" id="f-consent" data-bind="consent"'+(CUE==='consent'?' class="pulse"':'')+(S.consent===true?' checked':'')+'><span>I agree to the <u>Domain Registration Agreement</u> and <u>Terms of Use</u>.</span></label></div>'+summaryCard(d,true)+'</div>'+
-  '<div class="bar"><div class="sm"><b>'+esc(d)+'</b><br>Due today $0.00</div><button class="btn btn-p btn-lg'+pc('register')+'" id="regbtn" data-action="register" data-need="name,email,consent">Register domain</button></div></div>'}
+  '<div class="bar"><div class="sm"><b>'+esc(d)+'</b><br>Due today $0.00</div><button class="btn btn-p btn-lg'+pc('register')+'" id="regbtn" data-action="register" data-need="'+REG_NEED.join(',')+',consent">Register domain</button></div></div>'}
 function domProcessing(){return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="center" style="margin-top:80px"><span class="sp" style="width:46px;height:46px"></span><h2 style="margin-top:22px;font-size:24px">Registering '+esc(S.sel)+'…</h2><p>This only takes a moment.</p></div></div>'}
 function domFailed(){return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="center"><div class="ic e">'+ic('alert')+'</div><h2 style="font-size:26px">We couldn\'t register '+esc(S.sel)+'</h2><p>The domain wasn\'t registered. Your details are saved, so you can try again.</p><div class="btns"><button class="btn btn-p btn-lg'+pc('retry')+'" data-action="retry">Try again</button><button class="btn btn-o btn-lg" data-action="chooseAnother">Choose another domain</button></div></div></div>'}
 function domSuccess(){
  const r=S.registered;if(!r)return domHome();
- let nx='';
- if(raaOut())nx='<div class="nx"><div class="nh">Next</div><div class="ni"><span class="nn">1</span><div><b>Verify your email address</b><span>We sent a link to '+esc(S.email)+'. Your domain is registered; this is a separate step.</span></div><button class="btn btn-o btn-sm'+pc('openMail')+'" data-action="openMail">Open mail</button></div></div>';
- return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="center" style="margin-top:20px">'+browserBig+'<h2>'+esc(r.domain)+'</h2><p>is registered.</p>'+nx+
-  '<div class="card" style="margin-top:18px;text-align:left"><div class="kv" style="border:0;padding:0"><div><span>Offer</span><b>'+'Free for '+FREE.term+'</b></div><div><span>Expires</span><b>'+r.exp+'</b></div><div><span>Registrant email</span><b>'+esc(S.email)+'</b></div><div><span>Status</span>'+badge()+'</div></div></div>'+
+
+ return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="center" style="margin-top:20px">'+browserBig+'<h2>'+esc(r.domain)+'</h2><p>is registered.</p>'+
+  '<div class="card" style="margin-top:18px;text-align:left"><div class="kv" style="border:0;padding:0"><div><span>Offer</span><b>'+'Free '+FREE.term+'</b></div><div><span>Expires</span><b>'+r.exp+'</b></div><div><span>Registrant email</span><b>'+esc(S.email)+'</b></div><div><span>Status</span>'+badge()+'</div></div></div>'+
   '<div class="btns"><button class="btn btn-p btn-lg'+pc('done')+'" data-action="done">Go to Domain</button></div></div></div>'}
 function domList(){
  const r=S.registered;if(!r)return domHome();
  let todo='';
- if(raaOut())todo+='<div class="alert i">'+ic('mail')+'<div><b>Pending verification.</b> Verify the email address linked to '+esc(r.domain)+'. We sent a link to '+esc(S.email)+'.</div><button class="btn btn-o btn-sm'+pc('openMail')+'" data-action="openMail">Open mail</button></div>';
- if(mafOut())todo+='<div class="alert w">'+ic('alert')+'<div><b>Action required.</b> Add your address and card details to finish setup.</div><button class="btn btn-p btn-sm'+pc('setup')+'" data-action="setup">Finish domain setup</button></div>';
- if(!mafOut()&&!raaOut())todo+='<div class="alert ok" style="background:var(--okbg);color:#066A49;border:1px solid #C5ECDC">'+ic('check')+'<div><b>'+esc(r.domain)+' is active.</b> Manage nameservers, DNS records and forwarding in your domain settings.</div></div>';
+ todo+='<div class="alert ok" style="background:var(--okbg);color:#066A49;border:1px solid #C5ECDC">'+ic('check')+'<div><b>'+esc(r.domain)+' is active.</b> Manage nameservers, DNS records and forwarding in your domain settings.</div></div>';
  const pub=S.published?'<div class="pub"><div class="pi" style="background:var(--okbg);color:var(--ok)">'+ic('check')+'</div><div><b>Theme published</b><span>Your store is available at '+STORE+'.</span></div></div>':
   '<div class="pub"><div class="pi">'+ic('ext')+'</div><div><b>Publish your theme</b><span>Your theme is ready. It will be published to '+STORE+'.</span></div><button class="btn btn-p'+pc('publishStore')+'" data-action="publishStore">Publish theme</button></div>';
  let conn='';
  if(S.published&&S.connected)conn='<div class="pub"><div class="pi" style="background:var(--okbg);color:var(--ok)">'+ic('check')+'</div><div><b>'+esc(r.domain)+' is connected</b><span>Connected to your Shopify store. No DNS setup was needed.</span></div></div>';
  else if(S.published)conn='<div class="conn"><div class="ch"><div class="pi">'+ic('link')+'</div><div><b>Connect '+esc(r.domain)+' to your store</b><span>Do this in Shopify. No DNS setup needed, it\'s automatic.</span></div><button class="btn btn-p'+pc('connectShopify')+'" data-action="connectShopify">Open Shopify</button></div><ol class="cs"><li><i>1</i><span>In Shopify, open <b>Settings → Domains</b></span></li><li><i>2</i><span>Choose <b>Connect existing</b> and enter <b>'+esc(r.domain)+'</b></span></li><li><i>3</i><span>Press <b>Next</b>. Shopify and Namify do the rest.</span></li></ol></div>';
- return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="dcard"><div class="ico">'+ic('globe')+'</div><div><div class="nm">'+esc(r.domain)+badge()+'</div><div class="mt">Expires '+r.exp+' · Free for '+FREE.term+' · Registrant '+esc(S.email)+'</div></div><button class="btn btn-o" data-action="manage">Manage domain</button></div><div class="todo">'+todo+'</div>'+pub+conn+'</div>'}
+ return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="dcard2"><div class="dtop"><div class="ico">'+ic('globe')+'</div><div><div class="nm">'+esc(r.domain)+badge()+'</div><div class="mt">Registered '+r.date+' · Registrant '+esc(S.email)+'</div></div><div class="acts"><button class="btn btn-o" data-action="manage">Manage domain</button><button class="btn btn-o" data-action="renew">Renew domain</button></div></div>'+
+  '<div class="dmeta"><div><span>Expires</span><b>'+r.exp+'</b></div><div><span>First year</span><b>Free</b></div><div><span>Renews at</span><b>'+FREE.renew+'/yr</b></div></div></div><div class="todo">'+todo+'</div>'+pub+conn+'</div>'}
 
 /* ---------- Mail ---------- */
 function mailHTML(){
  const L=emails(),open=S.mailOpen&&L.find(e=>e.id===S.mailOpen)?S.mailOpen:null;
- const list='<div class="m-l"><h4>Inbox</h4><div class="sub">maya@example.com</div>'+(L.length?L.map(e=>'<div class="m-i'+(open===e.id?' on':'')+(S.read[e.id]?' rd':'')+pc('openEmail:'+e.id)+'" data-action="openEmail" data-id="'+e.id+'" role="button"><div class="fr">'+(S.read[e.id]?'':'<i></i>')+e.from+'<small>'+e.time+'</small></div><div class="sb">'+esc(e.subject)+'</div></div>').join(''):'<div class="m-i" style="color:#8A8E97;cursor:default">No messages yet</div>')+'</div>';
+ const list='<div class="m-l"><h4>Inbox</h4><div class="sub">'+esc(S.email)+'</div>'+(L.length?L.map(e=>'<div class="m-i'+(open===e.id?' on':'')+(S.read[e.id]?' rd':'')+pc('openEmail:'+e.id)+'" data-action="openEmail" data-id="'+e.id+'" role="button"><div class="fr">'+(S.read[e.id]?'':'<i></i>')+e.from+'<small>'+e.time+'</small></div><div class="sb">'+esc(e.subject)+'</div></div>').join(''):'<div class="m-i" style="color:#8A8E97;cursor:default">No messages yet</div>')+'</div>';
  let body='<div class="m-empty">'+(L.length?'Select a message':'Your inbox is empty')+'</div>';
  if(open){const e=L.find(x=>x.id===open),r=S.registered;
   const hd='<div class="mh"><b>'+e.from+'</b><br>To: '+esc(S.email)+'<br>Subject: '+esc(e.subject)+'</div>';
   const nl='<img class="lg" src="'+NAMIFY_LOGO+'" alt="Namify">';
-  if(open==='raa')body='<div class="mail">'+hd+'<div class="mb">'+nl+'<h3>Verify your email address</h3><p>Hi '+esc(firstName())+', '+esc(r.domain)+' is registered. Please verify the email address linked to it.</p>'+(S.raaVerified?'<div class="vok">'+ic('check')+'Email address verified</div>':'<button class="ctab'+pc('verifyEmail')+'" data-action="verifyEmail">Verify email address</button>')+'<div class="ft">Namify Inc.</div></div></div>';
-  if(open==='setup')body='<div class="mail">'+hd+'<div class="mb">'+nl+'<h3>Finish setting up '+esc(r.domain)+'</h3><p>Hi '+esc(firstName())+', your domain is registered. Add your address and a card to finish setting up your domain.</p>'+(S.maf.done?'<div class="vok">'+ic('check')+'Domain setup complete</div>':'<button class="ctab'+pc('setupCta')+'" data-action="setupCta">Set up my domain</button>')+'<div class="ft">Namify Inc.</div></div></div>';
-  if(open==='receipt'){const p=PLANS[S.plan],tot=S.cycle==='annual'?p.a*12:p.m;body='<div class="mail">'+hd+'<div class="mb"><img class="lg" src="'+DEBUTIFY_LOGO+'" alt="Debutify" style="height:28px"><h3>Thanks for upgrading</h3><p>You\'re now on the '+p.name+' plan. Publishing is unlocked.</p><table class="dl"><tr><td>Plan</td><td>'+p.name+'</td></tr><tr><td>Billing</td><td>'+(S.cycle==='annual'?'Annual':'Monthly')+'</td></tr><tr><td>Free custom domain</td><td>Included · 1 year</td></tr><tr><td><b>Paid today</b></td><td><b>'+money(tot)+'</b></td></tr></table><button class="ctab p" data-action="claimMail">Claim your free domain</button><div class="ft">Debutify</div></div></div>'}}
+  if(open==='renewal')body='<div class="mail">'+hd+'<div class="mb"><img class="lg" src="'+DEBUTIFY_LOGO+'" alt="Debutify" style="height:28px"><h3>Domain renewed</h3><p>'+esc(r.domain)+' has been renewed for 1 year.</p><table class="dl"><tr><td>Domain</td><td>'+esc(r.domain)+'</td></tr><tr><td>New expiry</td><td>'+r.exp+'</td></tr><tr><td><b>Paid today</b></td><td><b>'+FREE.renew+'</b></td></tr></table><div class="ft">Debutify</div></div></div>';
+  if(open==='receipt'){const p=PLANS[S.plan],tot=S.cycle==='annual'?p.a*12:p.m;body='<div class="mail">'+hd+'<div class="mb"><img class="lg" src="'+DEBUTIFY_LOGO+'" alt="Debutify" style="height:28px"><h3>Thanks for upgrading</h3><p>You\'re now on the '+p.name+' plan. Publishing is unlocked.</p><table class="dl"><tr><td>Plan</td><td>'+p.name+'</td></tr><tr><td>Billing</td><td>'+(S.cycle==='annual'?'Annual':'Monthly')+'</td></tr><tr><td>Free custom domain</td><td>Included · 1st year</td></tr><tr><td><b>Paid today</b></td><td><b>'+money(tot)+'</b></td></tr></table><button class="ctab p" data-action="claimMail">Claim your free domain</button><div class="ft">Debutify</div></div></div>'}}
  return list+'<div class="m-r" id="mailpane">'+body+'</div>'}
 
-/* ---------- Namify panel ---------- */
+/* ---------- Namify panel (built from the Customer Panel design) ---------- */
+const NI={
+ search:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9.5 8.5H8.87L8.63 8.27C9.49 7.27 10 5.98 10 4.5C10 1.74 7.76 -0.5 5 -0.5C2.24 -0.5 0 1.74 0 4.5C0 7.26 2.24 9.5 5 9.5C6.48 9.5 7.77 8.99 8.77 8.13L9 8.37V9L12.5 12.49L13.49 11.5L9.5 8.5ZM5 8.5C2.79 8.5 1 6.71 1 4.5C1 2.29 2.79 0.5 5 0.5C7.21 0.5 9 2.29 9 4.5C9 6.71 7.21 8.5 5 8.5Z" fill="#5C5D66"/></svg>',
+ plus:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M7.5 4H8.5V7.5H12V8.5H8.5V12H7.5V8.5H4V7.5H7.5V4Z" fill="#222"/></svg>',
+ minus:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M12 8.5H4V7.5H12V8.5Z" fill="#5C5D66"/></svg>',
+ plusg:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M7.5 4H8.5V7.5H12V8.5H8.5V12H7.5V8.5H4V7.5H7.5V4Z" fill="#5C5D66"/></svg>',
+ back:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ pen:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 11.5V14H4.5L11.87 6.63L9.37 4.13L2 11.5ZM13.71 4.79C14.1 4.4 14.1 3.77 13.71 3.38L12.62 2.29C12.23 1.9 11.6 1.9 11.21 2.29L10.39 3.11L12.89 5.61L13.71 4.79Z" fill="#5C5D66"/></svg>',
+ penw:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 10.5V13H3.5L11.37 5.13L8.87 2.63L1 10.5ZM13.21 3.29L10.71 0.79C10.32 0.4 9.69 0.4 9.3 0.79L7.54 2.55L10.04 5.05L13.21 1.88C13.6 1.49 13.6 0.86 13.21 0.47L13.21 3.29Z" fill="#fff"/></svg>',
+ trash:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12.5V13.5H12V12.5H4ZM4.5 4.5V11.5H6V6H10V11.5H11.5V4.5H4.5Z" fill="currentColor"/></svg>',
+ chev:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ copy:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10.5 0.5H2.5C1.95 0.5 1.5 0.95 1.5 1.5V11.5H2.5V1.5H10.5V0.5ZM12.5 2.5H4.5C3.95 2.5 3.5 2.95 3.5 3.5V13.5C3.5 14.05 3.95 14.5 4.5 14.5H12.5C13.05 14.5 13.5 14.05 13.5 13.5V3.5C13.5 2.95 13.05 2.5 12.5 2.5ZM12.5 13.5H4.5V3.5H12.5V13.5Z" fill="#222"/></svg>',
+ eye:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 4C5.5 4 3.23 5.61 2.5 8C3.23 10.39 5.5 12 8 12C10.5 12 12.77 10.39 13.5 8C12.77 5.61 10.5 4 8 4ZM8 10.5C6.62 10.5 5.5 9.38 5.5 8C5.5 6.62 6.62 5.5 8 5.5C9.38 5.5 10.5 6.62 10.5 8C10.5 9.38 9.38 10.5 8 10.5ZM8 6.5C7.17 6.5 6.5 7.17 6.5 8C6.5 8.83 7.17 9.5 8 9.5C8.83 9.5 9.5 8.83 9.5 8C9.5 7.17 8.83 6.5 8 6.5Z" fill="#222"/></svg>',
+ pweye:'<svg width="18" height="16" viewBox="0 0 18 16" fill="none"><path d="M9 3C5.4 3 2.3 5.2 1 8.3C2.3 11.4 5.4 13.6 9 13.6C12.6 13.6 15.7 11.4 17 8.3C15.7 5.2 12.6 3 9 3ZM9 11.8C7 11.8 5.4 10.2 5.4 8.3C5.4 6.4 7 4.8 9 4.8C11 4.8 12.6 6.4 12.6 8.3C12.6 10.2 11 11.8 9 11.8ZM9 6.2C7.8 6.2 6.9 7.1 6.9 8.3C6.9 9.5 7.8 10.4 9 10.4C10.2 10.4 11.1 9.5 11.1 8.3C11.1 7.1 10.2 6.2 9 6.2Z" fill="#70717D"/></svg>',
+ x:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6L18 18" stroke="#5C5D66" stroke-width="2" stroke-linecap="round"/></svg>',
+ xs:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M12 4L4 12M4 4L12 12" stroke="#14161A" stroke-width="1.5" stroke-linecap="round"/></svg>',
+ info:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#39A2E5" fill="none"/><path d="M8 4V4.01M8 7V12" stroke="#39A2E5" stroke-width="1.5" stroke-linecap="round"/></svg>',
+ headset:'<svg width="15" height="17" viewBox="0 0 14.4389 16.3305" fill="none"><path d="M7.22 0C3.23 0 0 3.23 0 7.22V12.67C0 13.54 0.71 14.25 1.58 14.25H2.89C3.33 14.25 3.69 13.89 3.69 13.45V8.66C3.69 8.22 3.33 7.87 2.89 7.87H1.58C1.53 7.87 1.48 7.87 1.44 7.88C1.67 4.83 4.21 2.44 7.22 2.44C10.22 2.44 12.77 4.83 13 7.88C12.95 7.87 12.9 7.87 12.86 7.87H11.55C11.1 7.87 10.75 8.22 10.75 8.66V13.45C10.75 13.67 10.84 13.88 11 14.03C11.03 14.74 10.46 15.33 9.75 15.33H8.66C8.66 15.1 8.47 14.91 8.24 14.91H6.2C5.97 14.91 5.78 15.1 5.78 15.33V15.91C5.78 16.14 5.97 16.33 6.2 16.33H8.24C8.47 16.33 8.66 16.14 8.66 15.91V15.88H9.75C10.89 15.88 11.82 14.96 11.82 13.82V14.25C12.68 14.24 13.38 13.53 13.38 12.67V7.22C13.38 3.23 10.15 0 7.22 0Z" fill="#222"/></svg>',
+ acct:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C4.41 1.5 1.5 4.41 1.5 8C1.5 11.59 4.41 14.5 8 14.5C11.59 14.5 14.5 11.59 14.5 8C14.5 4.41 11.59 1.5 8 1.5ZM8 4.5C9.1 4.5 10 5.4 10 6.5C10 7.6 9.1 8.5 8 8.5C6.9 8.5 6 7.6 6 6.5C6 5.4 6.9 4.5 8 4.5ZM8 12.7C6.5 12.7 5.19 11.92 4.5 10.74C4.52 9.53 7 8.87 8 8.87C9 8.87 11.48 9.53 11.5 10.74C10.81 11.92 9.5 12.7 8 12.7Z" fill="#222"/></svg>',
+ chatg:'<svg width="24" height="24" viewBox="0 0 21 24" fill="none"><path d="M21 24C21 24 17.4647 22.6088 14.6046 21.4944H2.57812C1.15441 21.4944 0 20.2704 0 18.7608V2.7336C0 1.224 1.15441 0 2.57812 0H18.4211C19.8448 0 20.9993 1.224 20.9993 2.7336V16.5368L21 24ZM17.8961 15.0136C17.6482 14.7079 17.2156 14.6725 16.9269 14.9344C16.9044 14.9544 14.6653 16.9456 10.4992 16.9456C6.38491 16.9456 4.11134 14.9688 4.07083 14.9328C3.78221 14.6722 3.35071 14.7079 3.10319 15.0128C2.98435 15.1594 2.92534 15.3505 2.93928 15.5437C2.95323 15.7369 3.03897 15.9162 3.17745 16.0416C3.28397 16.1376 5.83058 18.404 10.4992 18.404C15.1687 18.404 17.7153 16.1376 17.8218 16.0416C17.9601 15.9162 18.0456 15.7371 18.0596 15.5441C18.0735 15.3511 18.0147 15.1601 17.8961 15.0136Z" fill="#fff"/></svg>',
+ arrow:'<svg width="12" height="12" viewBox="0 0 12.356 13.8049" fill="none"><path d="M6.178 0L4.95 1.228l4.077 4.077H0v1.5h9.027L4.95 10.882l1.228 1.228 6.178-6.178z" fill="#14161A"/></svg>',
+ home:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 12L12 3L21 12V21H14V14H10V21H3V12Z" stroke="#222" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+ msg:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 5H20V17H13L8 21V17H4V5Z" stroke="#6C6F74" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+ dots:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.5" fill="#14161A"/><circle cx="12" cy="12" r="1.5" fill="#14161A"/><circle cx="19" cy="12" r="1.5" fill="#14161A"/></svg>',
+ left:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="#14161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ trophy:'<svg viewBox="0 0 404 403" width="360" height="360" fill="none" aria-hidden="true"><g stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M142 92h120v70c0 40-27 72-60 72s-60-32-60-72z" fill="#111"/><path d="M142 110h-34c-6 0-10 4-9 10 4 32 22 54 49 60M262 110h34c6 0 10 4 9 10-4 32-22 54-49 60"/><path d="M202 234v50M160 316h84M172 284h60v32h-60z" fill="#111"/><path d="M178 128c0 28 6 46 24 62" stroke="#fff" stroke-width="5"/></g><g stroke="#111" stroke-width="3" stroke-linecap="round"><path d="M72 70l10 16M96 44l4 18M322 66l-12 16M300 40l-4 18M52 150l18 4M352 150l-18 4M84 248l14-8M320 248l-14-8M96 330l8-12M308 330l-8-12"/><circle cx="62" cy="108" r="5"/><circle cx="342" cy="104" r="5"/><circle cx="118" cy="292" r="4"/><circle cx="286" cy="296" r="4"/></g></svg>'
+};
+const RGROUPS=[{t:'A',title:'A Records',lab:'IPv4 address',ph:'192.0.2.1'},{t:'AAAA',title:'AAAA Records',lab:'IPv6 address',ph:'2001:db8::1'},{t:'MX',title:'MX Records',lab:'Mail server',ph:'mx1.domain.store'},{t:'TXT',title:'TXT Records',lab:'Text value',ph:'v=spf1 include:domain.store ~all'}];
+const nHost=h=>h==='@'?S.registered.domain:h+'.'+S.registered.domain;
+const nFld=(label,id,bind,val,extra)=>'<div class="np-f"><label for="'+id+'">'+label+'</label><input id="'+id+'" data-bind="'+bind+'" value="'+esc(val)+'" autocomplete="off"'+(extra||'')+'></div>';
+const nSel=(label,id,bind,opts,val,extra)=>'<div class="np-f"><label for="'+id+'">'+label+'</label><select id="'+id+'" data-bind="'+bind+'"'+(extra||'')+'>'+opts.map(o=>'<option value="'+(Array.isArray(o)?o[0]:o)+'"'+((Array.isArray(o)?o[0]:o)===val?' selected':'')+'>'+(Array.isArray(o)?o[1]:o)+'</option>').join('')+'</select></div>';
+const nTabs=(list,cur,act,cls)=>'<div class="np-tabs'+(cls||'')+'">'+list.map(([k,l])=>'<button class="'+(cur===k?'on':'')+'" data-action="'+act+'" data-t="'+k+'">'+l+'</button>').join('')+'</div>';
+const nX=(act)=>'<button class="np-x" data-action="'+act+'" aria-label="Close">'+NI.x+'</button>';
+
 function namifyHTML(){
- const hd='<div class="n-hd"><img src="'+DEBUTIFY_LOGO+'" alt="Debutify" style="height:26px"><span class="dv"></span><img src="'+NAMIFY_LOGO+'" alt="Namify" style="height:26px"><div class="rt"><span>Knowledge Base</span><span>Account</span></div></div>';
- const ft='<div class="n-ft"><span>Copyright© 2026 Namify Inc. All rights reserved.</span><span class="lk"><span>Terms of use</span><span>Privacy policy</span><span>Cookie policy</span></span></div>';
- return hd+'<div class="n-body" id="npane"><div class="n-col">'+namifyBody()+'</div><div class="n-chat">'+ic('chat')+'</div></div>'+ft+mafHTML()+nDialog()}
-function namifyBody(){
- const r=S.registered,P2=S.panel;
- if(!r)return '<div class="nempty"><b style="display:block;font-size:17px;color:#222;margin-bottom:6px">No domains yet</b>Domains you register will appear here.</div>';
- if(!P2.signedIn)return '<div class="signin"><div class="ok">'+ic('check')+'</div><h1>Your domain has been registered!</h1><div class="dn">'+esc(r.domain)+'</div><div class="f"><label for="n-pw">Password</label><input id="n-pw" type="password" data-bind="panel.pw" value="'+esc(P2.pw)+'"></div><div class="f"><label for="n-pw2">Confirm password</label><input id="n-pw2" type="password" data-bind="panel.pw2" value="'+esc(P2.pw2)+'"></div><div class="rules">Use at least 8 characters.</div><button class="n-btn'+pc('signIn')+'" data-action="signIn" data-need="panel.pw,panel.pw2">Sign in</button></div>';
- if(P2.view==='list'){
-  const q=P2.search.toLowerCase(),show=!q||r.domain.includes(q);
-  return '<h1>Good to see you, '+esc(firstName())+'! 👋</h1><p class="mu">Let\'s set up your domain.</p><h2 style="font-size:19px;margin:0 0 12px">Your domains</h2><div class="n-list"><div class="sr"><input id="n-search" data-bind="panel.search" data-rerender="1" placeholder="Search domains..." value="'+esc(P2.search)+'"></div>'+
-   (show?'<div class="n-dom"><div><b>'+esc(r.domain)+badge()+'</b><small>Expires: '+r.exp+'</small></div><button class="nb nb'+pc('manageDom')+'" data-action="manageDom">Manage</button></div>':'<div class="n-dom" style="color:#6C7078">No domains found.</div>')+'</div>'}
- /* details */
- let h='<button class="n-back" data-action="nback">'+ic('left')+esc(r.domain)+badge()+'</button><div class="n-tabs">'+[['overview','Overview'],['dns','DNS'],['fwd','Domain Forwarding']].map(([k,l])=>'<div class="'+(P2.tab===k?'on':'')+'" data-action="ptab" data-t="'+k+'" role="button">'+l+'</div>').join('')+'</div>';
- if(P2.tab==='overview'){
-  if(mafOut())h+='<div class="n-notice a">'+ic('alert')+'<div><b>Action required.</b> Add your address and a card to finish setting up this domain.</div><button class="nb dk'+pc('mafOpen')+'" data-action="mafOpen">Complete setup</button></div>';
-  if(raaOut())h+='<div class="n-notice p">'+ic('mail')+'<div><b>Pending verification.</b> Verify the email address linked to this domain.</div><button class="nb" data-action="resend">Resend email</button></div>';
-  const v=S.maf.v,addr=S.maf.done?esc(v.street+', '+v.city+', '+v.region+' '+v.zip+', '+v.country):'<span class="dim" style="color:#9A9EA7">Not yet added</span>',ph=S.maf.done?esc(v.phone):'<span style="color:#9A9EA7">Not yet added</span>';
-  h+='<div class="n-card"><div class="ch"><h3>Domain Information</h3></div><div class="cb"><div class="n-row"><span>Registered on:</span><b>'+r.date+'</b></div><div class="n-row"><span>Expires on:</span><b>'+r.exp+'</b></div></div></div>'+
-   '<div class="n-card"><div class="ch"><h3>Contact details</h3><span class="pl">'+ic('plus')+'</span></div><div class="cb"><p class="pp">The contact details linked to your domain are displayed below. Please keep them updated to avoid any disruption.</p><div class="n-row"><span>Registrant</span><b>'+esc(S.name)+'</b></div><div class="n-row"><span>Name</span><b>'+esc(S.name)+'</b></div><div class="n-row"><span>Email</span><b>'+esc(S.email)+'</b></div><div class="n-row"><span>Contact number</span><b>'+ph+'</b></div><div class="n-row"><span>Address</span><b>'+addr+'</b></div></div></div>'+
-   '<div class="n-card"><div class="ch"><h3>Domain security</h3></div><div class="cb"><div class="n-row" style="align-items:center"><span style="color:#222">Transfer Lock</span><button class="sw'+(P2.lock?' on':'')+'" data-action="lock" role="switch" aria-checked="'+P2.lock+'" aria-label="Transfer Lock"></button></div><div style="padding-top:8px;color:#6C7078;font-size:13.5px">Transfer Code</div><div class="code"><span class="ct">'+(P2.code?'Xk7-4Qp9-Ra2m':'••••••••••••')+'</span><button data-action="showCode" aria-label="Show or hide">'+ic(P2.code?'eyeoff':'eye')+'</button><button data-action="copyCode" aria-label="Copy">'+ic('copy')+'</button></div></div></div>'+
-   '<div class="n-card"><div class="ch"><h3>Delete your domain</h3></div><div class="cb"><p class="pp">Deleting your domain is permanent and can\'t be undone.</p><button class="dellnk">Delete domain</button></div></div>'}
- if(P2.tab==='dns'){
-  h+='<div class="n-sub">'+[['ns','Nameservers'],['records','DNS Records'],['dnssec','DNSSEC']].map(([k,l])=>'<div class="'+(P2.dnsTab===k?'on':'')+(k==='dnssec'?' dis':'')+'" data-action="dnsTab" data-t="'+k+'" role="button">'+l+'</div>').join('')+'</div>';
-  if(P2.dnsTab==='ns')h+='<p class="pp" style="color:#6C7078;font-size:13.5px;line-height:1.5">Nameservers tell the internet where to find the DNS records for your domain.</p><button class="nb dk" data-action="dlg" data-d="ns" style="margin-bottom:14px">Edit nameservers</button><table class="ntbl"><thead><tr><th>Nameserver</th></tr></thead><tbody><tr><td>ns19.domain.store<span class="dfl">DEFAULT</span></td></tr><tr><td>ns20.domain.store<span class="dfl">DEFAULT</span></td></tr></tbody></table>';
-  if(P2.dnsTab==='records'){
-   h+='<p class="pp" style="color:#6C7078;font-size:13.5px;line-height:1.5">DNS records control how your domain behaves, for example where it points and how email is delivered.</p><button class="nb dk" data-action="dlg" data-d="rec" style="margin-bottom:14px">Add new record</button>';
-   ['A','AAAA','CNAME','MX','TXT'].forEach(g=>{const rs=P2.records.filter(x=>x.type===g);if(!rs.length&&g==='CNAME')return;
-    h+='<div class="grp'+(P2.openGroup===g?' op':'')+'"><div class="gh" data-action="group" data-g="'+g+'" role="button">'+g+' Records <small>('+rs.length+')</small>'+ic('chev')+'</div><div class="gb">'+(rs.length?'<table class="ntbl"><thead><tr><th>Host name</th><th>Data/Value</th><th>TTL</th><th></th></tr></thead><tbody>'+rs.map(x=>'<tr><td>'+esc(x.host)+'</td><td>'+esc(x.value)+'</td><td>'+esc(x.ttl)+'</td><td><div class="ic">'+ic('pen')+ic('trash')+'</div></td></tr>').join('')+'</tbody></table>':'<div class="none">No records</div>')+'</div></div>'})}
-  if(P2.dnsTab==='dnssec')h+='<p class="pp" style="color:#6C7078">DNSSEC is not enabled.</p>'}
- if(P2.tab==='fwd'){
-  const rows=P2.fwd||(P2.fwd=[{src:r.domain,dst:'https://www.example.com'}]);
-  h+='<p class="pp" style="color:#6C7078;font-size:13.5px;line-height:1.5">Send visitors from your domain, or a subdomain, to another web address.</p><button class="nb dk" data-action="dlg" data-d="fwd" style="margin-bottom:14px">Set up domain forwarding</button><table class="ntbl"><thead><tr><th>Source</th><th>Destination</th><th>Actions</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.src)+'</td><td>'+esc(x.dst)+'</td><td><div class="ic">'+ic('pen')+'</div></td></tr>').join('')+'</tbody></table>'}
+ const r=S.registered,p=S.panel;
+ const hd='<header class="np-hd"><div class="np-hr"><div class="np-lg"><img src="'+DEBUTIFY_LOGO+'" alt="Debutify" style="height:24px"><span class="dv"></span><img src="'+NAMIFY_LOGO+'" alt="Namify" style="height:22px"></div><div class="np-rt"><button class="np-lk" data-action="kb">'+NI.headset+'Knowledge Base</button><div class="np-acct"><button class="np-lk lg" data-action="acct">'+NI.acct+'Account</button>'+(p.acct?'<div class="np-menu"><p>Signed in as '+esc(curContact().name)+'</p><button data-action="acctItem" data-m="Account settings opened.">Account settings</button><button class="out" data-action="acctItem" data-m="You are signed out of this preview.">Sign out</button></div>':'')+'</div></div></div><div class="np-bar"></div></header>';
+ const ft='<footer class="np-ft">Copyright© 2026 Namify Inc. All rights reserved. <span>Terms of use</span>, <span>privacy policy</span>, and <span>cookie policy</span>.</footer>';
+ let body;
+ if(!r)body='<div class="np-main"><div class="np-empty"><b>No domains yet</b>Domains you register will appear here.</div></div>';
+
+ else body='<div class="np-main">'+(p.view==='list'?nList():nDetails())+'</div>';
+ const live=r&&p.signedIn;
+ return hd+'<div class="np-scroll" id="npane">'+body+ft+'</div>'+(live?nChat():'')+(live?nDialogs():'')+(p.msg?'<div role="status" class="np-msg">'+esc(p.msg)+'</div>':'')}
+
+function nList(){
+ const r=S.registered,p=S.panel,q=p.search.toLowerCase().trim(),match=!q||r.domain.includes(q);
+ let rows='';
+ if(!p.collapsed)rows=match?'<div class="np-dom"><div><h3>'+esc(r.domain)+'</h3><p>Expires: '+r.exp+'</p></div><button class="np-out'+pc('manageDom')+'" data-action="manageDom">Manage</button></div>':'<div class="np-dom none">No domains found.</div>';
+ return '<div class="np-greet"><h1>Good to see you, '+esc(firstName())+'! 👋</h1><p>Let\'s set up your domain.</p></div><h2 class="np-h2">Your domains</h2><div class="np-box"><div class="np-search">'+NI.search+'<input id="n-search" data-bind="panel.search" data-rerender="1" placeholder="Search domains..." value="'+esc(p.search)+'" autocomplete="off"><button data-action="listCollapse" aria-label="'+(p.collapsed?'Expand domains':'Collapse domains')+'">'+(p.collapsed?NI.plusg:NI.minus)+'</button></div>'+rows+'</div>'}
+
+function nDetails(){
+ const r=S.registered,p=S.panel,c=curContact();
+ let h='<button class="np-bk" data-action="nback" aria-label="Back to your domains">'+NI.back+'</button><h1 class="np-dn">'+esc(r.domain)+'</h1>'+nTabs([['overview','Overview'],['dns','DNS'],['fwd','Domain Forwarding']],p.tab,'ptab','');
+ if(p.tab==='overview'){
+  h+='<div class="np-st"><div class="np-card"><h3>Domain Information</h3><div class="np-kv"><p>Registered on: '+r.date+'</p><p>Expires on: '+r.exp+'</p></div></div>'+
+   '<div class="np-card"><div class="np-ch"><h3>Contact details</h3><button data-action="dlg" data-d="contact" aria-label="Edit contact details">'+NI.plus+'</button></div><p class="np-sm">The contact details linked to your domain are displayed below. Please keep them updated to receive important notifications about your domain.</p><div class="np-ct"><p><span>Registrant</span>'+esc(c.name)+'</p><p><span>Name:</span>'+esc(c.name)+'</p><p><span>Email:</span>'+esc(c.email)+'</p><p><span>Contact number:</span>'+esc(c.phone)+'</p><p><span>Address:</span>'+esc(c.address)+'</p></div></div>'+
+   '<div class="np-card"><h3>Domain security</h3><div class="np-sec"><div class="np-sr"><span>Transfer Lock</span><button class="np-sw'+(p.lock?' on':'')+'" data-action="lock" role="switch" aria-checked="'+p.lock+'" aria-label="Transfer Lock"><i></i></button></div><div class="np-sr"><span>Transfer Code</span><code>'+(p.code?'Ang1M2031N9N9r':'••••••••••••••')+'</code><button class="np-ib" data-action="copyCode" aria-label="Copy transfer code">'+NI.copy+'</button><button class="np-ib" data-action="showCode" aria-label="'+(p.code?'Hide':'Show')+' transfer code">'+NI.eye+'</button></div></div></div>'+
+   '<div class="np-card"><h3>Delete your domain</h3><p class="np-sm">Deleting your domain will also remove any associated data, such as all email accounts, transaction history, and services linked to your domain. Proceed with caution.</p><button class="np-del" data-action="delDomAsk">Delete domain</button></div></div>'}
+ if(p.tab==='dns'){
+  h+=nTabs([['ns','Nameservers'],['records','DNS Records'],['dnssec','DNSSEC']],p.dnsTab,'dnsTab',' sub');
+  if(p.dnsTab==='ns')h+='<div><div class="np-ph"><p>Nameservers connect your domain to the correct servers, guiding it to the relevant services such as your website or email.</p><button class="np-dk" data-action="dlg" data-d="ns">'+NI.penw+'Edit nameservers</button></div><div class="np-tb"><div class="np-th"><b>Nameservers</b></div>'+p.ns.map(n=>'<div class="np-tr"><span>'+esc(n)+'</span><em>DEFAULT</em></div>').join('')+'</div></div>';
+  if(p.dnsTab==='records'){
+   h+='<div><div class="np-ph"><p>DNS Records map your domain to the correct services, directing traffic to your website, email, or other services.</p><button class="np-dk" data-action="dlg" data-d="rec">+&nbsp;Add new record</button></div><div class="np-gs">';
+   RGROUPS.forEach(g=>{const rs=p.records.filter(x=>x.type===g.t),op=p.openGroup===g.t;
+    h+='<div class="np-g"><button class="np-gh" data-action="group" data-g="'+g.t+'" aria-expanded="'+op+'"><span>'+g.title+'</span><i class="'+(op?'up':'')+'">'+NI.chev+'</i></button>'+(op?'<div class="np-gb"><div class="np-gr h'+(g.t==='MX'?' mx':'')+'"><span>Host name</span><span>'+g.lab+'</span>'+(g.t==='MX'?'<span>Priority</span>':'')+'<span>TTL</span><span class="a">Actions</span></div>'+(rs.length?rs.map(x=>'<div class="np-gr'+(g.t==='MX'?' mx':'')+'"><span title="'+esc(nHost(x.host))+'">'+esc(nHost(x.host))+'</span><span title="'+esc(x.value)+'">'+esc(x.value)+'</span>'+(g.t==='MX'?'<span>'+esc(x.pri)+'</span>':'')+'<span>'+esc(x.ttl)+'</span><div class="a"><button class="np-ib" data-action="editRec" data-id="'+x.id+'" aria-label="Edit '+g.t+' record">'+NI.pen+'</button><button class="np-ib" data-action="delRec" data-id="'+x.id+'" aria-label="Delete '+g.t+' record">'+NI.trash+'</button></div></div>').join(''):'<div class="np-none">No '+g.t+' records have been added.</div>')+'</div>':'')+'</div>'});
+   h+='</div></div>'}
+  if(p.dnsTab==='dnssec')h+='<div><div class="np-ph"><p>DNSSEC (Domain Name System Security Extensions) adds extra protection to your domain. It uses a special key to verify that your DNS records haven’t been tampered with.</p><button class="np-gy" data-action="dlg" data-d="dnssec"><i>+</i>Add new record</button></div>'+(p.dnssec.length?'<div class="np-tb sec"><div class="np-ds h"><span>Key tag</span><span>Algorithm</span><span>Digest type</span><span>Digest</span><span></span></div>'+p.dnssec.map(x=>'<div class="np-ds"><span>'+esc(x.keyTag)+'</span><span>'+esc(x.alg)+'</span><span>'+esc(x.dt)+'</span><span class="mono" title="'+esc(x.digest)+'">'+esc(x.digest)+'</span><button class="np-ib" data-action="delSec" data-id="'+x.id+'" aria-label="Delete DNSSEC record">'+NI.trash+'</button></div>').join('')+'</div>':'')+'</div>'}
+ if(p.tab==='fwd'){
+  h+='<div><div class="np-ph"><p>Domain forwarding redirects visitors from this domain to another URL of your choice, ensuring seamless navigation.</p><button class="np-dk" data-action="dlg" data-d="fwd">+&nbsp;Set up domain forwarding</button></div><div class="np-tb fw"><div class="np-fr h"><span>Source</span><span>Destination</span><span class="a">Actions</span></div>'+p.fwd.map((x,i)=>'<div class="np-fr"><span>'+esc(x.src)+'</span><span>'+esc(x.dst)+'</span><div class="a"><button class="np-ib" data-action="editFwd" data-i="'+i+'" aria-label="Edit domain forwarding">'+NI.pen+'</button></div></div>').join('')+'</div></div>'}
  return h}
-function nDialog(){
- const d=S.panel.dialog;if(!d)return'';const f=S.panel.f,x='<button class="x" data-action="dlg" data-d="" aria-label="Close">'+ic('x')+'</button>',bad=k=>f.tried&&!String(f[k]||'').trim()?' err':'';
- if(d==='ns')return '<div class="nm-ov"><div class="nm-md">'+x+'<h3>Edit nameservers</h3><p class="pp">Choose which nameservers answer DNS queries for your domain.</p><label class="radio"><input type="radio" name="nsm" data-action="nsMode" data-m="default"'+(f.nsMode==='default'?' checked':'')+'>Default nameservers</label><label class="radio"><input type="radio" name="nsm" data-action="nsMode" data-m="custom"'+(f.nsMode==='custom'?' checked':'')+'>Custom nameservers</label><div class="f"><label for="ns1">Nameserver 1*</label><input id="ns1" data-bind="panel.f.ns1" value="'+esc(f.ns1)+'"'+(f.nsMode==='custom'?'':' disabled')+'></div><div class="f"><label for="ns2">Nameserver 2*</label><input id="ns2" data-bind="panel.f.ns2" value="'+esc(f.ns2)+'"'+(f.nsMode==='custom'?'':' disabled')+'></div></div></div>';
- if(d==='rec')return '<div class="nm-ov"><div class="nm-md">'+x+'<h3>Add a new record</h3><p class="pp">Records are simulated in this prototype.</p><div class="f"><label for="r-type">Record type*</label><select id="r-type" data-bind="panel.f.type">'+['CNAME','A','AAAA','MX','TXT'].map(t=>'<option'+(f.type===t?' selected':'')+'>'+t+'</option>').join('')+'</select></div><div class="f"><label for="r-host">Host name*</label><input id="r-host" class="'+bad('host')+'" data-bind="panel.f.host" value="'+esc(f.host)+'"></div><div class="f"><label for="r-val">Value*</label><input id="r-val" class="'+bad('value')+'" data-bind="panel.f.value" value="'+esc(f.value)+'"></div><div class="f"><label for="r-ttl">TTL*</label><select id="r-ttl" data-bind="panel.f.ttl">'+['Auto','1 hour','2 hours','6 hours','12 hours','24 hours'].map(t=>'<option'+(f.ttl===t?' selected':'')+'>'+t+'</option>').join('')+'</select></div><div style="font-size:12px;color:#6C7078;margin-bottom:12px">*Indicates a required field</div><div class="ft2"><button class="n-btn" data-action="saveRec">Save</button></div></div></div>';
- if(d==='fwd')return '<div class="nm-ov"><div class="nm-md">'+x+'<h3>Add domain forwarding</h3><div class="f"><label for="w-src">Your domain or subdomain*</label><input id="w-src" class="'+bad('fsrc')+'" data-bind="panel.f.fsrc" value="'+esc(f.fsrc)+'" placeholder="'+esc(S.registered.domain)+'"></div><div class="f"><label for="w-dst">Destination web address*</label><input id="w-dst" class="'+bad('fdst')+'" data-bind="panel.f.fdst" value="'+esc(f.fdst)+'" placeholder="https://example.com"></div><div class="nnote">'+ic('info')+'<div>It may take up to 24 hours for domain forwarding to take effect.</div></div><div class="ft2"><button class="n-btn" data-action="saveFwd">Forward domain</button></div></div></div>';
- return''}
-function mafHTML(){
- if(!S.maf.popup||!S.registered)return'';
- const m=S.maf,v=m.v,x='<button class="x" data-action="mafClose" aria-label="Close">'+ic('x')+'</button>';
- if(m.step===1)return '<div class="nm-ov"><div class="nm-md">'+x+'<div class="steps">Step 1 of 2 · Contact details</div><h3>Complete your domain setup</h3><p class="pp">Add the address and phone number for the contact linked to '+esc(S.registered.domain)+'.</p>'+
-  '<div class="f"><label for="m-street">Street address</label><input id="m-street" data-bind="maf.v.street" value="'+esc(v.street)+'"></div><div class="row2"><div class="f"><label for="m-city">City</label><input id="m-city" data-bind="maf.v.city" value="'+esc(v.city)+'"></div><div class="f"><label for="m-region">State / region</label><input id="m-region" data-bind="maf.v.region" value="'+esc(v.region)+'"></div></div><div class="row2"><div class="f"><label for="m-zip">Postal / ZIP code</label><input id="m-zip" data-bind="maf.v.zip" value="'+esc(v.zip)+'"></div><div class="f"><label for="m-country">Country</label><select id="m-country" data-bind="maf.v.country">'+['United States','Canada','United Kingdom','Australia','India','Germany'].map(c=>'<option'+(v.country===c?' selected':'')+'>'+c+'</option>').join('')+'</select></div></div><div class="f"><label for="m-phone">Phone number</label><input id="m-phone" data-bind="maf.v.phone" value="'+esc(v.phone)+'"></div>'+
-  '<div class="ft2"><button class="n-btn'+pc('mafNext')+'" data-action="mafNext" data-need="maf.v.street,maf.v.city,maf.v.zip,maf.v.country,maf.v.phone">Continue</button></div></div></div>';
- return '<div class="nm-ov"><div class="nm-md">'+x+'<div class="steps">Step 2 of 2 · Card</div><h3>Add a card</h3><p class="pp">Save a card to your account. You won\'t be charged today.</p>'+(m.err?'<div class="alert e">'+ic('alert')+'<div>'+esc(m.err)+'</div></div>':'')+
-  '<div class="f"><label for="m-cname">Name on card</label><input id="m-cname" data-bind="maf.v.cname" value="'+esc(v.cname)+'"></div><div class="f"><label for="m-card">Card number</label><input id="m-card" data-bind="maf.v.card" value="'+esc(v.card)+'" inputmode="numeric"></div><div class="row2"><div class="f"><label for="m-exp">Expiry</label><input id="m-exp" data-bind="maf.v.exp" value="'+esc(v.exp)+'"></div><div class="f"><label for="m-cvc">CVC</label><input id="m-cvc" data-bind="maf.v.cvc" value="'+esc(v.cvc)+'"></div></div><div style="font-size:12.5px;color:#6C7078;margin:-2px 0 14px">$0.00 due today · Demo card only</div>'+
-  '<div class="ft2"><button class="n-btn o" data-action="mafBack">Back</button><button class="n-btn'+pc('mafSave')+'" data-action="mafSave" data-need="maf.v.cname,maf.v.card,maf.v.exp,maf.v.cvc">Save card</button></div></div></div>'}
+
+function nChat(){
+ const c=S.panel.chat,first=firstName();
+ const bubble='<button class="np-bub" data-action="chatToggle" aria-label="Customer support">'+NI.chatg+'<span class="bd">1</span></button>';
+ if(!c.open)return bubble;
+ const ff=' style="font-family:\'Segoe UI\',sans-serif"';
+ let inner;
+ if(c.conv){
+  inner='<div class="np-ch2"><button class="sq" data-action="chatHome" aria-label="Back">'+NI.left+'</button><span class="av">'+NI.chatg.replace('width="24" height="24"','width="14" height="14"')+'</span><div class="who"><b>Namify</b><small>The <u>team</u> can also help</small></div><button class="dt" data-action="chatMenu" aria-label="More">'+NI.dots+'</button>'+(c.menu?'<div class="np-cm"><button data-action="chatClear">Clear chat</button></div>':'')+'<button class="dt" data-action="chatClose" aria-label="Close">'+NI.xs+'</button></div>'+
+   '<div class="np-cb"><p class="c">Ask us anything, or share your feedback.</p><div class="gr"><p>Hey there! I\'m Dottie - your friendly domain assistant.</p><p>Before we begin, may I know what kind of support are you looking for?</p></div><small>Namify • AI Agent • Just now</small>'+c.replies.map(x=>'<div class="me">'+esc(x)+'</div>').join('')+'</div><div class="np-cq"><button data-action="chatReply" data-m="I need Tech Support">I need Tech Support</button><button data-action="chatReply" data-m="I need help with Billing">I need help with Billing</button></div>'}
+ else{
+  inner='<div class="np-chh"><img src="'+NAMIFY_LOGO+'" alt="Namify" style="height:16px"><button class="x" data-action="chatClose" aria-label="Close support chat">'+NI.xs+'</button><div class="gt"><p>Hi '+esc(first)+' 👋</p><p>How can we help?</p></div><button class="snd" data-action="chatConv"><span>Send us a message</span>'+NI.arrow+'</button></div><div class="np-chw"></div><div class="np-cf"><button data-action="chatHome">'+NI.home+'<span>Home</span></button><button data-action="chatConv"><i>'+NI.msg+'<em>1</em></i><span class="m">Messages</span></button></div>'}
+ return bubble+'<div class="np-chat"'+ff+'>'+inner+'</div>'}
+
+function nDialogs(){
+ const p=S.panel,d=p.dialog,cf=p.confirm;let h='';
+ const md=(w,inner)=>'<div class="np-ov"><div class="np-md" style="max-width:'+w+'px">'+inner+'</div></div>';
+ const bad=(v)=>p.tried&&!String(v||'').trim()?' bad':'';
+ if(d==='ns'){const cus=p.nsMode==='custom';
+  h+=md(524,'<div class="np-mh"><h2 class="lg">Edit nameservers</h2>'+nX('dlgClose')+'</div><p class="np-mp">Nameservers determine where your domain\'s DNS settings are managed. If you add custom nameservers, you will no longer be able to manage your DNS settings from this dashboard.</p><div class="np-rd"><label><input type="radio" name="nsm" data-action="nsMode" data-m="default"'+(!cus?' checked':'')+'><span>Default nameservers</span></label><label><input type="radio" name="nsm" data-action="nsMode" data-m="custom"'+(cus?' checked':'')+'><span>Custom nameservers</span></label></div>'+nFld('Nameserver 1*','ns1','panel.nsDraft.0',p.nsDraft[0],cus?'':' disabled')+nFld('Nameserver 2*','ns2','panel.nsDraft.1',p.nsDraft[1],cus?'':' disabled')+'<div class="np-mf r"><button class="np-dk" data-action="saveNs">Save changes</button></div>')}
+ if(d==='rec'){const f=p.rf,g=RGROUPS.find(x=>x.t===f.type),ed=p.editId!==null;
+  h+=md(524,'<div class="np-mh"><h2>'+(ed?'Edit '+f.type+' record':'Add a new record')+'</h2>'+nX('dlgClose')+'</div>'+nSel('Record type*','r-type','panel.rf.type',[['A','A Record'],['AAAA','AAAA Record'],['MX','MX Record'],['TXT','TXT Record']],f.type,' data-rerender="1"')+nFld('Host name*','r-host','panel.rf.host',f.host,' placeholder="@ or www" class="'+bad(f.host).trim()+'"')+nFld(g.lab+'*','r-val','panel.rf.value',f.value,' placeholder="'+esc(g.ph)+'" class="'+bad(f.value).trim()+'"')+(f.type==='MX'?nFld('Priority*','r-pri','panel.rf.pri',f.pri,' type="number" min="0" placeholder="10"'):'')+nSel('TTL*','r-ttl','panel.rf.ttl',['Auto','1 hour','2 hours','6 hours','12 hours','24 hours'],f.ttl)+'<div class="np-mf"><span>*Indicates a required field</span><button class="np-dk" data-action="saveRec">'+(ed?'Save changes':'Save record')+'</button></div>')}
+ if(d==='fwd'){const f=p.ff;
+  h+=md(524,'<div class="np-mh"><h2 class="lg">Add domain forwarding</h2>'+nX('dlgClose')+'</div><p class="np-mp">Send visitors from your domain to another web address.</p>'+nFld('Your domain or subdomain*','w-src','panel.ff.src',f.src,' placeholder="www.'+esc(S.registered.domain)+'"')+nFld('Destination web address*','w-dst','panel.ff.dst',f.dst,' placeholder="https://www.anotherdomain.store" class="'+bad(f.dst).trim()+'"')+'<div class="np-info"><i></i>'+NI.info+'<p>It may take up to 24 hours for domain forwarding to take effect.</p></div><div class="np-mf r"><button class="np-dk" data-action="saveFwd">Forward domain</button></div>')}
+ if(d==='fwdEdit'&&p.ef){const f=p.ef;
+  h+=md(524,'<div class="np-mh"><h2 class="lg">Edit domain forwarding</h2>'+nX('dlgClose')+'</div><p class="np-mp">Send visitors from your domain to another web address.</p>'+nFld('Your domain or subdomain*','e-src','panel.ef.src',f.src)+nFld('Destination web address*','e-dst','panel.ef.dst',f.dst)+'<div class="np-info"><i></i>'+NI.info+'<p>It may take up to 24 hours for domain forwarding to take effect.</p></div><div class="np-mf"><button class="np-del" data-action="fwdDelAsk">Delete</button><button class="np-dk" data-action="saveFwdEdit">Save changes</button></div>')}
+ if(d==='contact'){const f=p.cf;
+  h+=md(500,'<div class="np-mh"><h2>Edit contact details</h2>'+nX('dlgClose')+'</div>'+nFld('Name*','c-name','panel.cf.name',f.name)+nFld('Email*','c-email','panel.cf.email',f.email)+nFld('Contact number*','c-phone','panel.cf.phone',f.phone)+nFld('Address*','c-addr','panel.cf.address',f.address)+'<div class="np-mf r"><button class="np-dk" data-action="saveContact">Save changes</button></div>')}
+ if(d==='dnssec'){const f=p.df;
+  h+=md(524,'<div class="np-mh"><div><h2>Add DNSSEC record</h2><p class="np-mp" style="margin:8px 0 0">Enter the DS record details supplied by your DNS provider.</p></div>'+nX('dlgClose')+'</div>'+nFld('Key tag*','d-tag','panel.df.keyTag',f.keyTag,' type="number" placeholder="2371"')+nSel('Algorithm*','d-alg','panel.df.alg',[['8','8 — RSA/SHA-256'],['13','13 — ECDSA P-256/SHA-256'],['14','14 — ECDSA P-384/SHA-384'],['15','15 — Ed25519']],f.alg)+nSel('Digest type*','d-dt','panel.df.dt',[['1','1 — SHA-1'],['2','2 — SHA-256'],['4','4 — SHA-384']],f.dt)+'<div class="np-f"><label for="d-dig">Digest*</label><textarea id="d-dig" rows="3" data-bind="panel.df.digest" placeholder="Enter the hexadecimal digest">'+esc(f.digest)+'</textarea></div><div class="np-mf"><span>*Indicates a required field</span><button class="np-dk" data-action="saveSec">Add record</button></div>')}
+ if(cf==='fwdDel')h+=md(400,'<h2 class="sm">Delete domain forwarding?</h2><p class="np-mp">Are you sure you want to delete this domain forwarding? This action cannot be undone.</p><div class="np-mf r g"><button class="np-out" data-action="confirmNo">Cancel</button><button class="np-rd2" data-action="fwdDelDo">Delete</button></div>');
+ if(cf==='delDom')h+=md(420,'<h2 class="sm">Delete '+esc(S.registered.domain)+'?</h2><p class="np-mp">This removes the domain and its settings from your dashboard. This action cannot be undone.</p><div class="np-mf r g"><button class="np-out" data-action="confirmNo">Cancel</button><button class="np-rd2" data-action="delDomDo">Delete domain</button></div>');
+ return h}
 
 /* ---------- Shopify admin (Settings > Domains) ---------- */
 function shopHTML(){
