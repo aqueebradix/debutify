@@ -793,12 +793,12 @@ function pmsg(t){const p=S.panel;p.msg=t;const n=++p.sid;later(2500,()=>{if(S.pa
 
 function curStep(){
  if(S.modal==='renew'||S.modal==='renewing'||S.modal==='renewed')return 12;
- if(S.tab==='shopify')return 11;
- if(S.tab==='namify')return 10;
+ if(S.tab==='shopify')return 10;
+ if(S.tab==='namify')return 11;
  if(S.page==='home')return S.modal==='paywall'?3:(S.modal==='theme'||S.modal==='publishing'||S.modal==='published')?2:1;
  if(S.page==='plans')return(S.modal==='checkout'||S.modal==='paying'||S.modal==='planSuccess')?5:4;
- const g=S.dom.stage;if(g==='home'||g==='list')return g==='list'?9:6;if(g==='results')return 7;if(g==='success')return 9;return 8}
-function doneStep(n){const f=S.flags;return[0,!!S.themeGenerated,!!(f.pub||S.paid),!!(f.paywall||S.paid),!!(f.planChosen||S.paid),!!S.paid,!!(S.paid&&f.domainVisited),!!f.searched,!!(f.details||S.registered),!!S.registered,!!f.panelOpened,!!S.connected,!!S.renewals][n]}
+ if(S.registered&&(S.modal==='publishing'||S.modal==='published'))return 10;const g=S.dom.stage;if(g==='home'||g==='list')return g==='list'?(S.published?10:9):6;if(g==='results')return 7;if(g==='success')return 9;return 8}
+function doneStep(n){const f=S.flags;return[0,!!S.themeGenerated,!!(f.pub||S.paid),!!(f.paywall||S.paid),!!(f.planChosen||S.paid),!!S.paid,!!(S.paid&&f.domainVisited),!!f.searched,!!(f.details||S.registered),!!S.registered,!!S.published,!!f.panelOpened,!!S.renewals][n]}
 
 /* ---------- pulse cue: the one control the viewer should use next ---------- */
 function cue(){
@@ -813,7 +813,7 @@ function cue(){
   if(m==='renew')return 'renewPay';
   if(m==='renewed')return 'renewDone';
   if(m==='renewing')return null;
-  if(m==='published')return(S.registered&&!S.connected)?'connectShopify':'pubDone';
+  if(m==='published')return 'pubDone';
   if(S.page==='home')return S.themeGenerated?null:'startBuild';
   if(S.page==='plans')return 'choosePlan:'+S.planSel;
   if(!S.paid)return 'goPlans';
@@ -822,8 +822,8 @@ function cue(){
   if(g==='results'){const r=results();return S.sel?'toDetails':'pick:'+(r.heroOk?r.hero:r.more[0])}
   if(g==='details')return S.consent===true?'register':'consent';
   if(g==='failed')return 'retry';
-  if(g==='success')return 'done';
-  if(g==='list'){if(!S.published)return 'publishStore';if(!S.connected)return 'connectShopify'}
+  if(g==='success')return 'publishStore';
+  if(g==='list'&&!S.published)return 'publishStore';
   return null}
  if(S.tab==='namify'){
   if(!S.registered)return null;
@@ -851,10 +851,10 @@ function startRegistration(){
   else if(S.tg.regFail){S.tg.regFail=false;S.dom.stage='failed';S.afterReg=null}
   else{
    S.registered={domain:d,date:REG,exp:EXP,email:S.email,name:S.name};
-   S.dom.stage='success';S.panel=freshPanel();S.renewals=0;S.connected=false;S.shop=freshShop();S.flags.registered=true;
+   S.dom.stage='success';S.panel=freshPanel();S.renewals=0;S.connected=false;S.published=false;S.shop=freshShop();S.flags.registered=true;
    const a=S.afterReg;S.afterReg=null;
    if(a==='namify'){S.tab='namify';S.flags.panelOpened=true;S.panel.view='details'}
-   if(a==='shopify'){S.published=true;S.tab='shopify'}
+   if(a==='publish'){S.published=true;S.connected={domain:d};S.dom.stage='list'}
    if(a==='renew'){S.dom.stage='list';S.modal='renew'}
   }
   render()});
@@ -882,8 +882,8 @@ function goStep(n){
  case 8:S.tab='partner';S.page='domain';S.modal=null;ensurePaid();S.flags.domainVisited=true;ensureSearch();fillSel();
    if(selectedInvalid()){S.dom.stage='results'}else{S.dom.stage='details';S.flags.details=true}break;
  case 9:if(proceedToRegister(null)&&S.registered){S.dom.stage='success'}break;
- case 10:if(S.registered){openNamify(false)}else{proceedToRegister('namify')}break;
- case 11:if(S.registered){S.published=true;S.tab='shopify';S.shop=S.connected?S.shop:freshShop()}else{proceedToRegister('shopify')}break;
+ case 10:if(S.registered){S.published=true;S.connected={domain:S.registered.domain};S.shop=freshShop();S.tab='partner';S.page='domain';S.modal=null;S.dom.stage='list';ensurePaid();S.flags.domainVisited=true}else{proceedToRegister('publish')}break;
+ case 11:if(S.registered){openNamify(false)}else{proceedToRegister('namify')}break;
  case 12:if(S.registered){S.tab='partner';S.page='domain';S.modal='renew';S.dom.stage='list';ensurePaid();S.flags.domainVisited=true}else{proceedToRegister('renew')}break;
  }
 }
@@ -892,15 +892,17 @@ function openNamify(){
 }
 function replay(){
  if(!S.registered){toast('Nothing to replay yet');return}
- S.registered=null;S.connected=false;S.shop=freshShop();S.renewals=0;S.panel=freshPanel();S.consent=false;S.afterReg=null;S.sup=null;S.review=false;S.flags.registered=false;
+ S.registered=null;S.connected=false;S.published=false;S.shop=freshShop();S.renewals=0;S.panel=freshPanel();S.consent=false;S.afterReg=null;S.sup=null;S.review=false;S.flags.registered=false;
  S.flags.panelOpened=false;S.tab='partner';S.page='domain';S.modal=null;S.dom={stage:'details',notice:null};toast('Registration replayed from the details step')
 }
 function backToDebutify(from,msg){
  if(S.tab!==from)return;
  S.tab='partner';S.page='domain';S.modal=null;S.dom.stage='list';S.sup=null;S.review=false;S.flags.domainVisited=true;if(msg)toast(msg);render()
 }
+/* one step: publishing pushes the theme to the new domain and connects it automatically */
 function doPublish(){
- S.modal='publishing';render();later(1200,()=>{S.published=true;S.modal='published';render()})
+ if(!S.registered)return;
+ S.modal='publishing';render();later(1800,()=>{S.published=true;S.connected={domain:S.registered.domain};S.shop=freshShop();S.modal='published';render()})
 }
 
 /* ---------- actions ---------- */
@@ -926,7 +928,7 @@ const A={
    render()})},
  claim(){S.page='domain';S.modal=null;S.flags.domainVisited=true;S.dom.stage=S.registered?'list':'home'},
  publishFromPlan(){doPublish()},
- pubDone(){S.modal=null;if(S.paid){S.page='domain';S.flags.domainVisited=true;S.dom.stage=S.registered?(S.dom.stage==='success'?'success':'list'):(S.dom.stage||'home')}},
+ pubDone(){S.modal=null;if(S.paid){S.page='domain';S.flags.domainVisited=true;S.dom.stage=S.registered?'list':(S.dom.stage||'home')}},
  search(){const b=cleanQ(S.q);if(!b){S.dom.notice={empty:true};return}S.sq=b;S.dom.stage='results';S.dom.notice=null;S.flags.searched=true;S.flags.domainVisited=true;if(S.sel&&cleanQ(S.sel.split('.')[0])!==b)S.sel=null},
  pick(el){if(S.review)return;const d=el.dataset.d;S.sel=(S.sel===d)?null:d},
  changeDomain(){S.dom.stage='results'},
@@ -1037,7 +1039,7 @@ function refreshControls(){
  document.querySelectorAll('[data-need]').forEach(b=>{const ok=b.dataset.need.split(',').every(valid);b.disabled=!ok;b.classList.toggle('is-disabled',!ok)});
 }
 /* ================= renderers ================= */
-const CORE=['Build a store','Theme generated','Upgrade prompt','Choose a plan','Checkout','Domain tab','Search & select','Registrant details','Registered','Manage domain','Connect in Shopify','Renew domain'];
+const CORE=['Build a store','Theme generated','Upgrade prompt','Choose a plan','Checkout','Domain tab','Search & select','Your details','Registered','Publish to domain','Manage domain','Renew domain'];
 function presenterHTML(){
  const cur=S.sup?0:curStep();
  let h='<div class="pz-h">Debutify × Namify<small>Free domain at Publish</small></div><div class="pz-g">CORE</div>';
@@ -1125,8 +1127,8 @@ function modalHTML(){
    '<div class="sum"><div class="ln"><span>Current expiry</span><b>'+r.exp+'</b></div><div class="ln"><span>Renewal term</span><b>1 year</b></div><div class="ln"><span>New expiry</span><b>'+ny+'</b></div><div class="ln"><span>Billed to</span><b>Card ending '+last4+'</b></div><div class="ln tot"><span>Due today</span><b>'+FREE.renew+'</b></div></div>'+
    '<div style="display:flex;gap:10px;margin-top:22px"><button class="btn btn-o btn-lg" style="flex:1" data-action="renewClose"'+(busy?' disabled':'')+'>Cancel</button><button class="btn btn-p btn-lg'+pc('renewPay')+'" style="flex:1.4" data-action="renewPay"'+(busy?' disabled':'')+'>'+(busy?'Processing…':'Renew for '+FREE.renew)+'</button></div><div class="secure">Demo card only. No real payment is taken.</div></div>')}
  if(m==='renewed'){const r=S.registered;if(!r)return'';return ov('<div class="md" style="max-width:440px;text-align:center;padding:32px 28px 24px"><div style="width:56px;height:56px;border-radius:50%;background:#10B26F;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">'+ic('check').replace('class="i"','class="i" style="width:26px;height:26px;stroke-width:2.6"')+'</div><h3 style="margin:0 0 6px;font-size:22px;letter-spacing:-.02em">'+esc(r.domain)+' renewed</h3><p class="muted" style="margin:0 0 20px;font-size:14.5px;line-height:1.5">It now expires on <b style="color:var(--ink)">'+r.exp+'</b>. A receipt was sent to '+esc(S.email)+'.</p><button class="btn btn-p btn-lg'+pc('renewDone')+'" style="width:100%" data-action="renewDone">Done</button></div>')}
- if(m==='publishing')return ov('<div class="md" style="max-width:380px;text-align:center;padding:34px 26px"><span class="sp"></span><h3 style="margin:18px 0 4px;font-size:18px">Publishing your theme…</h3><div class="muted" style="font-size:14px">Pushing it to '+STORE+'</div></div>');
- if(m==='published')return ov('<div class="md" style="max-width:420px;text-align:center;padding:32px 28px 24px"><div style="width:56px;height:56px;border-radius:50%;background:#10B26F;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">'+ic('check').replace('class="i"','class="i" style="width:26px;height:26px;stroke-width:2.6"')+'</div><h3 style="margin:0 0 6px;font-size:22px;letter-spacing:-.02em">Theme published</h3><p class="muted" style="margin:0 0 20px;font-size:14.5px;line-height:1.5">Your store is available at <b style="color:var(--ink)">'+STORE+'</b>.</p>'+((S.registered&&!S.connected)?'<div class="nextc"><span class="nh">One last step</span><b>Connect '+esc(S.registered.domain)+' in Shopify</b><span>No DNS setup needed, it\'s automatic. Add the domain in Shopify and press Next.</span></div><button class="btn btn-p btn-lg'+pc('connectShopify')+'" style="width:100%" data-action="connectShopify">Connect in Shopify</button><button class="btn btn-g" style="margin-top:8px" data-action="pubDone">Later</button></div>':'<button class="btn btn-p btn-lg'+pc('pubDone')+'" style="width:100%" data-action="pubDone">Done</button></div>'));
+ if(m==='publishing'){const r=S.registered;return ov('<div class="md" style="max-width:400px;text-align:center;padding:34px 26px"><span class="sp"></span><h3 style="margin:18px 0 4px;font-size:18px">Publishing your store…</h3><div class="muted" style="font-size:14px">Connecting and pushing it to '+esc(r?r.domain:'')+'</div></div>')}
+ if(m==='published'){const r=S.registered;return ov('<div class="md" style="max-width:440px;text-align:center;padding:32px 28px 24px"><div style="width:56px;height:56px;border-radius:50%;background:#10B26F;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">'+ic('check').replace('class="i"','class="i" style="width:26px;height:26px;stroke-width:2.6"')+'</div><h3 style="margin:0 0 6px;font-size:22px;letter-spacing:-.02em">Your store is live</h3><p class="muted" style="margin:0 0 20px;font-size:14.5px;line-height:1.5">Published at <b style="color:var(--ink)">'+esc(r?r.domain:'')+'</b>. The domain was connected to your Shopify store automatically, no DNS setup needed.</p><button class="btn btn-p btn-lg'+pc('pubDone')+'" style="width:100%" data-action="pubDone">Done</button></div>')}
  return''}
 
 /* ---------- Domain tab ---------- */
@@ -1162,9 +1164,9 @@ function domDetails(){
  const R=S.reg;
  const fld=(id,label,bind,val)=>'<div class="f"><label for="f-'+id+'">'+label+'</label><input id="f-'+id+'" data-bind="'+bind+'" value="'+esc(val)+'" autocomplete="off"></div>';
  const countries=['United States','Canada','United Kingdom','Australia','India','Germany'];
- return '<div class="dh"><button class="back" data-action="backResults">'+ic('left')+'Back to results</button><h1 class="d-h1">Registrant details</h1><div class="twocol"><div class="card"><h3>Who is registering this domain?</h3><p class="s">Every domain registration needs accurate contact details. These become the registrant contact for '+esc(d)+'.</p>'+
+ return '<div class="dh"><button class="back" data-action="backResults">'+ic('left')+'Back to results</button><h1 class="d-h1">Your details</h1><div class="twocol"><div class="card"><h3>Who is registering this domain?</h3><p class="s">Every domain registration needs accurate contact details. This is the contact listed for '+esc(d)+'.</p>'+
   '<div class="row2">'+fld('name','Full name','name',S.name)+fld('org','Organization (optional)','reg.org',R.org)+'</div>'+
-  '<div class="row2"><div class="f"><label for="f-email">Email address</label><input id="f-email" data-bind="email" value="'+esc(S.email)+'" autocomplete="off"><span class="hint">Used as the registrant contact for this domain.</span></div>'+fld('phone','Phone number','reg.phone',R.phone)+'</div>'+
+  '<div class="row2"><div class="f"><label for="f-email">Email address</label><input id="f-email" data-bind="email" value="'+esc(S.email)+'" autocomplete="off"><span class="hint">We send notices about this domain here.</span></div>'+fld('phone','Phone number','reg.phone',R.phone)+'</div>'+
   fld('street','Street address','reg.street',R.street)+
   '<div class="row2">'+fld('city','City','reg.city',R.city)+fld('region','State / region','reg.region',R.region)+'</div>'+
   '<div class="row2">'+fld('zip','Postal / ZIP code','reg.zip',R.zip)+'<div class="f"><label for="f-country">Country</label><select id="f-country" data-bind="reg.country">'+countries.map(c=>'<option'+(R.country===c?' selected':'')+'>'+c+'</option>').join('')+'</select></div></div>'+
@@ -1174,20 +1176,17 @@ function domProcessing(){return '<div class="dh"><h1 class="d-h1">Domain</h1><di
 function domFailed(){return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="center"><div class="ic e">'+ic('alert')+'</div><h2 style="font-size:26px">We couldn\'t register '+esc(S.sel)+'</h2><p>The domain wasn\'t registered. Your details are saved, so you can try again.</p><div class="btns"><button class="btn btn-p btn-lg'+pc('retry')+'" data-action="retry">Try again</button><button class="btn btn-o btn-lg" data-action="chooseAnother">Choose another domain</button></div></div></div>'}
 function domSuccess(){
  const r=S.registered;if(!r)return domHome();
-
- return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="center" style="margin-top:20px">'+browserBig+'<h2>'+esc(r.domain)+'</h2><p>is registered.</p>'+
-  '<div class="card" style="margin-top:18px;text-align:left"><div class="kv" style="border:0;padding:0"><div><span>Offer</span><b>'+'Free '+FREE.term+'</b></div><div><span>Expires</span><b>'+r.exp+'</b></div><div><span>Registrant email</span><b>'+esc(S.email)+'</b></div><div><span>Status</span>'+badge()+'</div></div></div>'+
-  '<div class="btns"><button class="btn btn-p btn-lg'+pc('done')+'" data-action="done">Go to Domain</button></div></div></div>'}
+ return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="center" style="margin-top:20px">'+browserBig+'<h2>'+esc(r.domain)+'</h2><p>is registered. Your theme is ready to go live on it.</p>'+
+  '<div class="card" style="margin-top:18px;text-align:left"><div class="kv" style="border:0;padding:0"><div><span>Offer</span><b>Free '+FREE.term+'</b></div><div><span>Expires</span><b>'+r.exp+'</b></div><div><span>Contact email</span><b>'+esc(S.email)+'</b></div><div><span>Status</span>'+badge()+'</div></div></div>'+
+  '<div class="btns" style="flex-direction:column;align-items:stretch;gap:10px"><button class="btn btn-p btn-lg'+pc('publishStore')+'" data-action="publishStore">Publish now</button><button class="btn btn-o btn-lg" data-action="done">Manage domain</button></div></div></div>'}
 function domList(){
  const r=S.registered;if(!r)return domHome();
  let todo='';
  todo+='<div class="alert ok" style="background:var(--okbg);color:#066A49;border:1px solid #C5ECDC">'+ic('check')+'<div><b>'+esc(r.domain)+' is active.</b> Manage nameservers, DNS records and forwarding in your domain settings.</div></div>';
- const pub=S.published?'<div class="pub"><div class="pi" style="background:var(--okbg);color:var(--ok)">'+ic('check')+'</div><div><b>Theme published</b><span>Your store is available at '+STORE+'.</span></div></div>':
-  '<div class="pub"><div class="pi">'+ic('ext')+'</div><div><b>Publish your theme</b><span>Your theme is ready. It will be published to '+STORE+'.</span></div><button class="btn btn-p'+pc('publishStore')+'" data-action="publishStore">Publish theme</button></div>';
+ const pub=S.published?'<div class="pub"><div class="pi" style="background:var(--okbg);color:var(--ok)">'+ic('check')+'</div><div><b>Your store is live</b><span>Published at '+esc(r.domain)+'. Connected to your Shopify store automatically, no DNS setup needed.</span></div></div>':
+  '<div class="pub"><div class="pi">'+ic('ext')+'</div><div><b>Publish your store</b><span>Your theme is ready. It will be published to '+esc(r.domain)+'.</span></div><button class="btn btn-p'+pc('publishStore')+'" data-action="publishStore">Publish now</button></div>';
  let conn='';
- if(S.published&&S.connected)conn='<div class="pub"><div class="pi" style="background:var(--okbg);color:var(--ok)">'+ic('check')+'</div><div><b>'+esc(r.domain)+' is connected</b><span>Connected to your Shopify store. No DNS setup was needed.</span></div></div>';
- else if(S.published)conn='<div class="conn"><div class="ch"><div class="pi">'+ic('link')+'</div><div><b>Connect '+esc(r.domain)+' to your store</b><span>Do this in Shopify. No DNS setup needed, it\'s automatic.</span></div><button class="btn btn-p'+pc('connectShopify')+'" data-action="connectShopify">Open Shopify</button></div><ol class="cs"><li><i>1</i><span>In Shopify, open <b>Settings → Domains</b></span></li><li><i>2</i><span>Choose <b>Connect existing</b> and enter <b>'+esc(r.domain)+'</b></span></li><li><i>3</i><span>Press <b>Next</b>. Shopify and Namify do the rest.</span></li></ol></div>';
- return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="dcard2"><div class="dtop"><div class="ico">'+ic('globe')+'</div><div><div class="nm">'+esc(r.domain)+badge()+'</div><div class="mt">Registered '+r.date+' · Registrant '+esc(S.email)+'</div></div><div class="acts"><button class="btn btn-o" data-action="manage">Manage domain</button><button class="btn btn-o" data-action="renew">Renew domain</button></div></div>'+
+ return '<div class="dh"><h1 class="d-h1">Domain</h1><div class="dcard2"><div class="dtop"><div class="ico">'+ic('globe')+'</div><div><div class="nm">'+esc(r.domain)+badge()+'</div><div class="mt">Registered '+r.date+' · '+esc(S.email)+'</div></div><div class="acts"><button class="btn btn-o" data-action="manage">Manage domain</button><button class="btn btn-o" data-action="renew">Renew domain</button></div></div>'+
   '<div class="dmeta"><div><span>Expires</span><b>'+r.exp+'</b></div><div><span>First year</span><b>Free</b></div><div><span>Renews at</span><b>'+FREE.renew+'/yr</b></div></div></div><div class="todo">'+todo+'</div>'+pub+conn+'</div>'}
 
 /* ---------- Namify panel (built from the Customer Panel design) ---------- */
